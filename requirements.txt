@@ -1,0 +1,7 @@
+pandas
+pyarrow
+db-dtypes
+google-cloud-bigquery
+pandas-gbq>=0.26.1
+requests
+pytest

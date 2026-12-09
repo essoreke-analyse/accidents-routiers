@@ -1,0 +1,16 @@
+# Clés d'accès : ne JAMAIS les publier
+*.json
+cle-*.json
+
+# Données brutes (publiques, mais volumineuses : on les télécharge depuis data.gouv.fr)
+*.csv
+*.pdf
+data/
+
+# Python
+__pycache__/
+.venv/
+venv/
+
+# Fichiers locaux sans rapport avec le projet
+Claude outputs/
