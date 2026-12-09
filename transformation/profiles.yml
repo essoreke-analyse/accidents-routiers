@@ -1,0 +1,15 @@
+# Aucun secret ici : le chemin de la clé et l'identifiant du projet
+# sont lus dans des variables d'environnement.
+accidents_routiers:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: service-account
+      keyfile: "{{ env_var('DBT_CLE_BIGQUERY', '../cle-bigquery.json') }}"
+      project: "{{ env_var('DBT_PROJET_GCP') }}"
+      dataset: dev
+      location: EU
+      threads: 4
+      job_execution_timeout_seconds: 300
+      priority: interactive

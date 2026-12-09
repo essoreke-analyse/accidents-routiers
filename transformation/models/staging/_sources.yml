@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Fichiers BAAC chargés tels quels par ingestion/charger_bigquery.py : toutes les colonnes en texte, une table par fichier et par année."
+    tables:
+      - name: caracteristiques_2021
+      - name: caracteristiques_2022
+      - name: caracteristiques_2023
+      - name: caracteristiques_2024
+      - name: caracteristiques_2025
+      - name: lieux_2021
+      - name: lieux_2022
+      - name: lieux_2023
+      - name: lieux_2024
+      - name: lieux_2025
+      - name: vehicules_2021
+      - name: vehicules_2022
+      - name: vehicules_2023
+      - name: vehicules_2024
+      - name: vehicules_2025
+      - name: usagers_2021
+      - name: usagers_2022
+      - name: usagers_2023
+      - name: usagers_2024
+      - name: usagers_2025

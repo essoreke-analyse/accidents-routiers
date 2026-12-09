@@ -1,0 +1,26 @@
+name: accidents_routiers
+version: "1.0.0"
+config-version: 2
+
+flags:
+  send_anonymous_usage_stats: false
+profile: accidents_routiers
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Années chargées dans le dataset raw par ingestion/charger_bigquery.py
+  annees: [2021, 2022, 2023, 2024, 2025]
+
+models:
+  accidents_routiers:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: view

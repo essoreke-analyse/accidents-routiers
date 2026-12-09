@@ -1,0 +1,140 @@
+version: 2
+
+# Codes autorisés : documentation ONISR « Description des bases de données annuelles
+# des accidents corporels ». Les codes « non renseigné » / « inconnu » sont déjà
+# convertis en NULL dans les modèles, ils n'apparaissent donc pas ici.
+
+models:
+  - name: stg_caracteristiques
+    description: "Une ligne par accident, toutes années confondues."
+    columns:
+      - name: num_acc
+        description: "Identifiant de l'accident (commence par l'année)."
+        data_tests: [unique, not_null]
+      - name: date_accident
+        data_tests: [not_null]
+      - name: heure_accident
+        data_tests: [not_null]
+      - name: code_luminosite
+        data_tests:
+          - accepted_values: {arguments: {values: [1, 2, 3, 4, 5], quote: false}}
+      - name: code_agglomeration
+        data_tests:
+          - not_null
+          - accepted_values: {arguments: {values: [1, 2], quote: false}}
+      - name: code_intersection
+        data_tests:
+          - accepted_values: {arguments: {values: [1, 2, 3, 4, 5, 6, 7, 8, 9], quote: false}}
+      - name: code_meteo
+        data_tests:
+          - accepted_values: {arguments: {values: [1, 2, 3, 4, 5, 6, 7, 8, 9], quote: false}}
+      - name: code_collision
+        data_tests:
+          - accepted_values: {arguments: {values: [1, 2, 3, 4, 5, 6, 7], quote: false}}
+      - name: departement
+        data_tests: [not_null]
+      - name: latitude
+        data_tests:
+          - not_null
+          - dans_plage: {arguments: {min: -90, max: 90}}
+      - name: longitude
+        data_tests:
+          - not_null
+          - dans_plage: {arguments: {min: -180, max: 180}}
+
+  - name: stg_lieux
+    description: "Une ligne par lieu. Plusieurs lieux possibles par accident depuis 2023."
+    columns:
+      - name: num_acc
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stg_caracteristiques'), field: num_acc}}
+      - name: code_categorie_route
+        data_tests:
+          - accepted_values: {arguments: {values: [1, 2, 3, 4, 5, 6, 7, 9], quote: false}}
+      - name: code_regime_circulation
+        data_tests:
+          - accepted_values: {arguments: {values: [1, 2, 3, 4], quote: false}}
+      - name: nombre_voies
+        data_tests:
+          - dans_plage: {arguments: {min: 1, max: 12}}
+      - name: code_voie_reservee
+        data_tests:
+          - accepted_values: {arguments: {values: [0, 1, 2, 3], quote: false}}
+      - name: code_surface
+        data_tests:
+          - accepted_values: {arguments: {values: [1, 2, 3, 4, 5, 6, 7, 8, 9], quote: false}}
+      - name: vitesse_max
+        description: "Vitesse maximale autorisée (km/h). Les valeurs hors de 5-130 sont mises à NULL."
+        data_tests:
+          - dans_plage: {arguments: {min: 5, max: 130}}
+          # Environ 6 % de manquants depuis 2023 (1,5 % avant) : alerte au-delà de 8 %.
+          - taux_manquants_max:
+              arguments: {seuil: 0.08}
+              config: {severity: warn}
+
+  - name: stg_vehicules
+    description: "Une ligne par véhicule impliqué."
+    columns:
+      - name: id_vehicule
+        data_tests: [unique, not_null]
+      - name: num_acc
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stg_caracteristiques'), field: num_acc}}
+      - name: code_categorie_vehicule
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 7, 10, 13, 14, 15, 16, 17, 20, 21, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 50, 60, 80, 99]
+                quote: false
+      - name: code_manoeuvre
+        data_tests:
+          - dans_plage: {arguments: {min: 1, max: 26}}
+      - name: code_motorisation
+        data_tests:
+          - accepted_values: {arguments: {values: [1, 2, 3, 4, 5, 6], quote: false}}
+
+  - name: stg_usagers
+    description: "Une ligne par usager impliqué."
+    columns:
+      - name: id_usager
+        data_tests: [unique, not_null]
+      - name: num_acc
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stg_caracteristiques'), field: num_acc}}
+      - name: id_vehicule
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stg_vehicules'), field: id_vehicule}}
+      - name: code_categorie_usager
+        data_tests:
+          - not_null
+          - accepted_values: {arguments: {values: [1, 2, 3], quote: false}}
+      - name: code_gravite
+        description: "1 indemne, 2 tué, 3 blessé hospitalisé, 4 blessé léger. Codes non ordonnés."
+        data_tests:
+          - accepted_values: {arguments: {values: [1, 2, 3, 4], quote: false}}
+          # Variable cible de l'analyse : manquante pour quelques usagers en fuite (depuis 2021).
+          - taux_manquants_max: {arguments: {seuil: 0.005}}
+      - name: code_sexe
+        data_tests:
+          - accepted_values: {arguments: {values: [1, 2], quote: false}}
+          - taux_manquants_max: {arguments: {seuil: 0.05}}
+      - name: annee_naissance
+        data_tests:
+          - dans_plage: {arguments: {min: 1900, max: 2025}}
+          - taux_manquants_max: {arguments: {seuil: 0.05}}
+      - name: code_equipement_1
+        data_tests:
+          - accepted_values: {arguments: {values: [0, 1, 2, 3, 4, 5, 6, 7, 9], quote: false}}
+
+  - name: int_lieux_par_accident
+    description: "Un seul lieu par accident : la voie à la vitesse maximale la plus élevée."
+    columns:
+      - name: num_acc
+        data_tests:
+          - unique
+          - not_null
+          - relationships: {arguments: {to: ref('stg_caracteristiques'), field: num_acc}}
