@@ -9,6 +9,7 @@ profile: accidents_routiers
 model-paths: ["models"]
 macro-paths: ["macros"]
 test-paths: ["tests"]
+seed-paths: ["seeds"]
 target-path: "target"
 clean-targets: ["target", "dbt_packages"]
 
@@ -24,3 +25,15 @@ models:
     intermediate:
       +schema: intermediate
       +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+
+seeds:
+  accidents_routiers:
+    +schema: referentiel
+    libelles_codes:
+      +column_types:
+        variable: string
+        code: string
+        libelle: string

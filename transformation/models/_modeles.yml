@@ -138,3 +138,76 @@ models:
           - unique
           - not_null
           - relationships: {arguments: {to: ref('stg_caracteristiques'), field: num_acc}}
+
+  - name: mart_usagers
+    description: "Table d'analyse : une ligne par usager, avec son accident, le lieu et son véhicule. Codes traduits en libellés."
+    columns:
+      - name: id_usager
+        data_tests: [unique, not_null]
+      - name: est_tue
+        description: "Vrai si l'usager est décédé dans les 30 jours. NULL si la gravité est inconnue."
+      - name: age
+        data_tests:
+          - dans_plage: {arguments: {min: 0, max: 110}}
+      - name: agglomeration
+        data_tests: [not_null, sans_code_inconnu]
+      - name: intersection
+        data_tests: [not_null, sans_code_inconnu]
+      - name: categorie_route
+        data_tests: [not_null, sans_code_inconnu]
+      - name: trace_route
+        data_tests: [not_null, sans_code_inconnu]
+      - name: profil_route
+        data_tests: [not_null, sans_code_inconnu]
+      - name: luminosite
+        data_tests: [not_null, sans_code_inconnu]
+      - name: meteo
+        data_tests: [not_null, sans_code_inconnu]
+      - name: surface
+        data_tests: [not_null, sans_code_inconnu]
+      - name: type_collision
+        data_tests: [not_null, sans_code_inconnu]
+      - name: categorie_vehicule
+        data_tests: [not_null, sans_code_inconnu]
+      - name: obstacle_fixe
+        data_tests: [not_null, sans_code_inconnu]
+      - name: obstacle_mobile
+        data_tests: [not_null, sans_code_inconnu]
+      - name: manoeuvre
+        data_tests: [not_null, sans_code_inconnu]
+      - name: categorie_usager
+        data_tests: [not_null, sans_code_inconnu]
+      - name: sexe
+        data_tests: [not_null, sans_code_inconnu]
+      - name: motif_trajet
+        data_tests: [not_null, sans_code_inconnu]
+      - name: equipement_principal
+        data_tests: [not_null, sans_code_inconnu]
+      - name: gravite
+        data_tests: [not_null, sans_code_inconnu]
+      - name: tranche_horaire
+        data_tests: [not_null]
+      - name: groupe_vehicule
+        description: "Véhicule de l'usager ; pour un piéton, véhicule qui l'a heurté."
+        data_tests: [not_null]
+      - name: mode_deplacement
+        description: "Comment l'usager se déplaçait (piéton, vélo, voiture...). À utiliser pour comparer la gravité."
+        data_tests: [not_null]
+
+  - name: mart_accidents
+    description: "Une ligne par accident : conditions, lieu et bilan humain."
+    columns:
+      - name: num_acc
+        data_tests: [unique, not_null]
+      - name: est_mortel
+        data_tests: [not_null]
+      - name: nb_usagers
+        data_tests:
+          - dans_plage: {arguments: {min: 1, max: 1000}}
+
+seeds:
+  - name: libelles_codes
+    description: "Libellés des codes BAAC, recopiés de la documentation de l'ONISR."
+    columns:
+      - name: libelle
+        data_tests: [not_null]
