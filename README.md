@@ -15,7 +15,7 @@ Chaque année comprend 4 fichiers reliés par l'identifiant d'accident `Num_Acc`
 ## Architecture
 
 ```
-data.gouv.fr (CSV)  →  Python  →  BigQuery (raw)  →  dbt (nettoyage, tests)  →  Power BI
+data.gouv.fr (CSV)  →  Python  →  BigQuery (raw)  →  dbt (nettoyage, tests)  →  analyse Python  →  Power BI
 ```
 
 1. **Ingestion** (`ingestion/`) : récupération automatique des fichiers sur data.gouv.fr via son API (`sources.py`), contrôles de qualité avant chargement (`qualite.py`, rapport dans `rapports/`), puis chargement des fichiers bruts dans le dataset `raw` de BigQuery (`charger_bigquery.py`).
@@ -23,7 +23,21 @@ data.gouv.fr (CSV)  →  Python  →  BigQuery (raw)  →  dbt (nettoyage, tests
    - `staging` : une vue par fichier, toutes années empilées ; types, valeurs manquantes et identifiants nettoyés ;
    - `intermediate` : un seul lieu par accident ;
    - `marts` : les tables d'analyse, avec les codes traduits en libellés lisibles (référence `seeds/libelles_codes.csv`, tirée de la documentation de l'ONISR). `mart_usagers` compte une ligne par usager (variable cible : `est_tue`) ; `mart_accidents` une ligne par accident (`est_mortel`, nombre de tués et de blessés).
-3. **Visualisation** (Power BI, à venir).
+3. **Analyse** (`analyse/`) : régression logistique sur le fait d'être tué, dans le notebook [`regression_mortalite.ipynb`](analyse/regression_mortalite.ipynb). Le code réutilisable (lecture BigQuery, préparation, modèle, graphiques) est dans `analyse/modele.py`.
+4. **Visualisation** (Power BI, à venir).
+
+## Principaux résultats (2021-2025)
+
+Régression logistique sur 618 983 usagers impliqués dans un accident corporel, dont 17 094 tués. Résultats **à autres facteurs égaux**, exprimés en odds ratios (cote d'être tué, par rapport à une modalité de référence) :
+
+- **Usagers vulnérables** : par rapport à un occupant de voiture, la cote est multipliée par environ 5,6 pour un piéton, 4,5 pour un cycliste et 3,1 pour un usager de deux-roues motorisé.
+- **Âge** : multipliée par environ 5,3 à partir de 75 ans, par rapport aux 25-34 ans.
+- **Violence du choc** : multipliée par environ 6,1 en cas de choc contre un arbre, 3,4 pour un choc frontal, 4,5 sur une route à 130 km/h (par rapport à 40-50 km/h).
+- **Nuit sans éclairage** : multipliée par environ 2 par rapport au plein jour.
+
+Testé sur 2025 après un apprentissage sur 2021-2024, le modèle obtient une AUC de 0,84. Ces résultats décrivent des associations, pas des causes : le détail, les vérifications et les limites sont dans le notebook.
+
+![Odds ratios](analyse/figures/odds_ratios.png)
 
 ## Qualité des données
 
@@ -57,5 +71,9 @@ dbt build
 ```
 
 `dbt build` charge la table des libellés, crée les vues et les tables dans BigQuery et lance tous les tests. Un test vérifie aussi que les jointures ne perdent ni ne dupliquent aucune ligne et que le nombre de tués reste identique d'une couche à l'autre. La connexion utilise la même clé que l'ingestion (`../cle-bigquery.json` par défaut, modifiable avec la variable `DBT_CLE_BIGQUERY`). Le fichier `profiles.yml` ne contient aucun secret.
+
+## Lancer l'analyse
+
+Ouvrir `analyse/regression_mortalite.ipynb` dans VS Code ou Jupyter, choisir l'environnement `.venv` du projet, puis tout exécuter (Restart, puis Run All). La première exécution lit `marts.mart_usagers` dans BigQuery et en garde une copie dans `data/` ; les suivantes utilisent cette copie.
 
 *Auteure : Essoréké KIHEOU*
