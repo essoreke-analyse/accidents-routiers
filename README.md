@@ -76,4 +76,13 @@ dbt build
 
 Ouvrir `analyse/regression_mortalite.ipynb` dans VS Code ou Jupyter, choisir l'environnement `.venv` du projet, puis tout exécuter (Restart, puis Run All). La première exécution lit `marts.mart_usagers` dans BigQuery et en garde une copie dans `data/` ; les suivantes utilisent cette copie.
 
+## Préparer les données du tableau de bord
+
+```
+python ingestion/referentiel_departements.py
+python analyse/exporter_indices.py --projet accidents-routiers --cle cle-bigquery.json
+```
+
+Le premier script télécharge la liste officielle des départements (code officiel géographique de l'Insee) dans `transformation/seeds/departements.csv`, chargée par dbt. Le second calcule, pour chaque département, les tués attendus d'après le modèle et l'indice observé / attendu, et les écrit dans la table BigQuery `analyse.indice_departements`, lue par Power BI. Le cadrage du tableau de bord est dans [`docs/cadrage_tableau_de_bord.md`](docs/cadrage_tableau_de_bord.md).
+
 *Auteure : Essoréké KIHEOU*

@@ -30,6 +30,10 @@ def lire_donnees(projet="accidents-routiers", cle=RACINE / "cle-bigquery.json", 
     Une copie locale est gardée dans data/ (ignoré par git) pour ne pas
     interroger BigQuery à chaque exécution. forcer=True relit BigQuery.
     """
+    # Les dates et heures venues de BigQuery ont des types propres (dbdate, dbtime),
+    # définis par le paquet db-dtypes : il doit être importé pour relire la copie locale.
+    import db_dtypes  # noqa: F401
+
     if CACHE.exists() and not forcer:
         return pd.read_parquet(CACHE)
 
@@ -197,6 +201,37 @@ def probabilites_profils(resultat, changements):
         "nouvelle valeur": [l[1] for l in lignes],
         "pct_tue_predit": (100 * np.asarray(p)).round(2),
     })
+
+
+def indice_departements(d, resultat):
+    """Tués observés et tués attendus par département, sur toute la période.
+
+    Tués attendus : somme, sur les usagers du département, des probabilités
+    d'être tué prédites par le modèle (effets moyens de la France entière).
+    Indice = observés / attendus. L'intervalle de confiance à 95 % traite le
+    nombre de tués observés comme une loi de Poisson (méthode exacte), les
+    tués attendus étant considérés comme connus.
+    """
+    from scipy.stats import chi2
+
+    t = (d.assign(p_tue=resultat.predict(d))
+           .groupby("departement")
+           .agg(usagers=("est_tue", "size"), tues=("est_tue", "sum"), tues_attendus=("p_tue", "sum"))
+           .reset_index()
+           .rename(columns={"departement": "code_departement"}))
+    o = t["tues"]
+    bas = np.where(o > 0, chi2.ppf(0.025, 2 * o) / 2, 0.0)
+    haut = chi2.ppf(0.975, 2 * (o + 1)) / 2
+    t["indice"] = o / t["tues_attendus"]
+    t["indice_ic_bas"] = bas / t["tues_attendus"]
+    t["indice_ic_haut"] = haut / t["tues_attendus"]
+    t["ecart_tues"] = o - t["tues_attendus"]
+    t["signal"] = np.select(
+        [t["indice_ic_bas"] > 1, t["indice_ic_haut"] < 1],
+        ["Plus de tués qu'attendu", "Moins de tués qu'attendu"],
+        default="Pas d'écart net",
+    )
+    return t
 
 
 def auc(y, p):

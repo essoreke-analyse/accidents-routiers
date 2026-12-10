@@ -37,3 +37,8 @@ seeds:
         variable: string
         code: string
         libelle: string
+    departements:
+      +column_types:
+        code_departement: string
+        nom_departement: string
+        zone: string
