@@ -4,8 +4,15 @@ cle-*.json
 
 # Données brutes (publiques, mais volumineuses : on les télécharge depuis data.gouv.fr)
 *.csv
+# ... sauf la table des libellés, écrite à la main et nécessaire à dbt
+!transformation/seeds/*.csv
 *.pdf
 data/
+
+# dbt (fichiers générés)
+transformation/target/
+transformation/logs/
+transformation/dbt_packages/
 
 # Python
 __pycache__/

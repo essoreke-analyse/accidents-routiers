@@ -1,0 +1,226 @@
+variable,code,libelle
+luminosite,1,Plein jour
+luminosite,2,Crépuscule ou aube
+luminosite,3,Nuit sans éclairage public
+luminosite,4,Nuit avec éclairage public non allumé
+luminosite,5,Nuit avec éclairage public allumé
+agglomeration,1,Hors agglomération
+agglomeration,2,En agglomération
+intersection,1,Hors intersection
+intersection,2,Intersection en X
+intersection,3,Intersection en T
+intersection,4,Intersection en Y
+intersection,5,Intersection à plus de 4 branches
+intersection,6,Giratoire
+intersection,7,Place
+intersection,8,Passage à niveau
+intersection,9,Autre intersection
+meteo,1,Normale
+meteo,2,Pluie légère
+meteo,3,Pluie forte
+meteo,4,Neige ou grêle
+meteo,5,Brouillard ou fumée
+meteo,6,Vent fort ou tempête
+meteo,7,Temps éblouissant
+meteo,8,Temps couvert
+meteo,9,Autre
+collision,1,"Deux véhicules, frontale"
+collision,2,"Deux véhicules, par l'arrière"
+collision,3,"Deux véhicules, par le côté"
+collision,4,"Trois véhicules et plus, en chaîne"
+collision,5,"Trois véhicules et plus, collisions multiples"
+collision,6,Autre collision
+collision,7,Sans collision
+categorie_route,1,Autoroute
+categorie_route,2,Route nationale
+categorie_route,3,Route départementale
+categorie_route,4,Voie communale
+categorie_route,5,Hors réseau public
+categorie_route,6,Parc de stationnement ouvert au public
+categorie_route,7,Route de métropole urbaine
+categorie_route,9,Autre
+regime_circulation,1,Sens unique
+regime_circulation,2,Bidirectionnelle
+regime_circulation,3,Chaussées séparées
+regime_circulation,4,Voies d'affectation variable
+voie_reservee,0,Sans objet
+voie_reservee,1,Piste cyclable
+voie_reservee,2,Bande cyclable
+voie_reservee,3,Voie réservée
+profil,1,Plat
+profil,2,Pente
+profil,3,Sommet de côte
+profil,4,Bas de côte
+trace,1,Partie rectiligne
+trace,2,Courbe à gauche
+trace,3,Courbe à droite
+trace,4,En S
+surface,1,Normale
+surface,2,Mouillée
+surface,3,Flaques
+surface,4,Inondée
+surface,5,Enneigée
+surface,6,Boue
+surface,7,Verglacée
+surface,8,"Corps gras, huile"
+surface,9,Autre
+infrastructure,0,Aucun
+infrastructure,1,"Souterrain, tunnel"
+infrastructure,2,"Pont, autopont"
+infrastructure,3,Bretelle d'échangeur ou de raccordement
+infrastructure,4,Voie ferrée
+infrastructure,5,Carrefour aménagé
+infrastructure,6,Zone piétonne
+infrastructure,7,Zone de péage
+infrastructure,8,Chantier
+infrastructure,9,Autre
+situation,0,Aucun
+situation,1,Sur chaussée
+situation,2,Sur bande d'arrêt d'urgence
+situation,3,Sur accotement
+situation,4,Sur trottoir
+situation,5,Sur piste cyclable
+situation,6,Sur autre voie spéciale
+situation,8,Autre
+categorie_vehicule,1,Bicyclette
+categorie_vehicule,2,Cyclomoteur < 50 cm3
+categorie_vehicule,3,Voiturette
+categorie_vehicule,7,Véhicule léger
+categorie_vehicule,10,"Véhicule utilitaire (1,5 à 3,5 t)"
+categorie_vehicule,13,"Poids lourd (3,5 à 7,5 t)"
+categorie_vehicule,14,"Poids lourd (> 7,5 t)"
+categorie_vehicule,15,"Poids lourd (> 3,5 t) avec remorque"
+categorie_vehicule,16,Tracteur routier seul
+categorie_vehicule,17,Tracteur routier avec semi-remorque
+categorie_vehicule,20,Engin spécial
+categorie_vehicule,21,Tracteur agricole
+categorie_vehicule,30,Scooter < 50 cm3
+categorie_vehicule,31,Motocyclette 50 à 125 cm3
+categorie_vehicule,32,Scooter 50 à 125 cm3
+categorie_vehicule,33,Motocyclette > 125 cm3
+categorie_vehicule,34,Scooter > 125 cm3
+categorie_vehicule,35,Quad léger
+categorie_vehicule,36,Quad lourd
+categorie_vehicule,37,Autobus
+categorie_vehicule,38,Autocar
+categorie_vehicule,39,Train
+categorie_vehicule,40,Tramway
+categorie_vehicule,41,Trois-roues motorisé <= 50 cm3
+categorie_vehicule,42,Trois-roues motorisé 50 à 125 cm3
+categorie_vehicule,43,Trois-roues motorisé > 125 cm3
+categorie_vehicule,50,Engin de déplacement personnel motorisé
+categorie_vehicule,60,Engin de déplacement personnel non motorisé
+categorie_vehicule,80,Vélo à assistance électrique
+categorie_vehicule,99,Autre véhicule
+obstacle_fixe,0,Sans objet
+obstacle_fixe,1,Véhicule en stationnement
+obstacle_fixe,2,Arbre
+obstacle_fixe,3,Glissière métallique
+obstacle_fixe,4,Glissière béton
+obstacle_fixe,5,Autre glissière
+obstacle_fixe,6,"Bâtiment, mur, pile de pont"
+obstacle_fixe,7,Support de signalisation ou poste d'appel d'urgence
+obstacle_fixe,8,Poteau
+obstacle_fixe,9,Mobilier urbain
+obstacle_fixe,10,Parapet
+obstacle_fixe,11,"Îlot, refuge, borne haute"
+obstacle_fixe,12,Bordure de trottoir
+obstacle_fixe,13,"Fossé, talus, paroi rocheuse"
+obstacle_fixe,14,Autre obstacle fixe sur chaussée
+obstacle_fixe,15,Autre obstacle fixe sur trottoir ou accotement
+obstacle_fixe,16,Sortie de chaussée sans obstacle
+obstacle_fixe,17,"Buse, tête d'aqueduc"
+obstacle_mobile,0,Aucun
+obstacle_mobile,1,Piéton
+obstacle_mobile,2,Véhicule
+obstacle_mobile,4,Véhicule sur rail
+obstacle_mobile,5,Animal domestique
+obstacle_mobile,6,Animal sauvage
+obstacle_mobile,9,Autre
+point_choc,0,Aucun
+point_choc,1,Avant
+point_choc,2,Avant droit
+point_choc,3,Avant gauche
+point_choc,4,Arrière
+point_choc,5,Arrière droit
+point_choc,6,Arrière gauche
+point_choc,7,Côté droit
+point_choc,8,Côté gauche
+point_choc,9,Chocs multiples (tonneaux)
+manoeuvre,1,Sans changement de direction
+manoeuvre,2,"Même sens, même file"
+manoeuvre,3,Entre deux files
+manoeuvre,4,En marche arrière
+manoeuvre,5,À contresens
+manoeuvre,6,En franchissant le terre-plein central
+manoeuvre,7,"Dans le couloir bus, même sens"
+manoeuvre,8,"Dans le couloir bus, sens inverse"
+manoeuvre,9,En s'insérant
+manoeuvre,10,Demi-tour sur la chaussée
+manoeuvre,11,Changement de file à gauche
+manoeuvre,12,Changement de file à droite
+manoeuvre,13,Déporté à gauche
+manoeuvre,14,Déporté à droite
+manoeuvre,15,Tournant à gauche
+manoeuvre,16,Tournant à droite
+manoeuvre,17,Dépassant à gauche
+manoeuvre,18,Dépassant à droite
+manoeuvre,19,Traversant la chaussée
+manoeuvre,20,Manœuvre de stationnement
+manoeuvre,21,Manœuvre d'évitement
+manoeuvre,22,Ouverture de porte
+manoeuvre,23,Arrêté (hors stationnement)
+manoeuvre,24,En stationnement (avec occupants)
+manoeuvre,25,Circulant sur trottoir
+manoeuvre,26,Autre manœuvre
+motorisation,1,Hydrocarbures
+motorisation,2,Hybride électrique
+motorisation,3,Électrique
+motorisation,4,Hydrogène
+motorisation,5,Humaine
+motorisation,6,Autre
+categorie_usager,1,Conducteur
+categorie_usager,2,Passager
+categorie_usager,3,Piéton
+gravite,1,Indemne
+gravite,2,Tué
+gravite,3,Blessé hospitalisé
+gravite,4,Blessé léger
+sexe,1,Homme
+sexe,2,Femme
+trajet,1,"Domicile, travail"
+trajet,2,"Domicile, école"
+trajet,3,"Courses, achats"
+trajet,4,Utilisation professionnelle
+trajet,5,"Promenade, loisirs"
+trajet,9,Autre
+equipement,0,Aucun équipement
+equipement,1,Ceinture
+equipement,2,Casque
+equipement,3,Dispositif enfants
+equipement,4,Gilet réfléchissant
+equipement,5,Airbag (deux ou trois-roues)
+equipement,6,Gants (deux ou trois-roues)
+equipement,7,Gants et airbag (deux ou trois-roues)
+equipement,9,Autre
+localisation_pieton,0,Sans objet
+localisation_pieton,1,"Sur chaussée, à plus de 50 m du passage piéton"
+localisation_pieton,2,"Sur chaussée, à moins de 50 m du passage piéton"
+localisation_pieton,3,Sur passage piéton sans signalisation lumineuse
+localisation_pieton,4,Sur passage piéton avec signalisation lumineuse
+localisation_pieton,5,Sur trottoir
+localisation_pieton,6,Sur accotement
+localisation_pieton,7,Sur refuge ou bande d'arrêt d'urgence
+localisation_pieton,8,Sur contre-allée
+action_pieton,0,Non renseigné ou sans objet
+action_pieton,1,Se déplaçant dans le sens du véhicule heurtant
+action_pieton,2,Se déplaçant en sens inverse du véhicule
+action_pieton,3,Traversant
+action_pieton,4,Masqué
+action_pieton,5,"Jouant, courant"
+action_pieton,6,Avec un animal
+action_pieton,9,Autre
+action_pieton,A,Monte ou descend du véhicule
+etat_pieton,1,Seul
+etat_pieton,2,Accompagné
+etat_pieton,3,En groupe

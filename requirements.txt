@@ -5,3 +5,5 @@ google-cloud-bigquery
 pandas-gbq>=0.26.1
 requests
 pytest
+dbt-core==1.12.8
+dbt-bigquery==1.12.5
