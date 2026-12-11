@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "mortalite_routiere"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ebc79db6-e36b-4dae-ba0a-f288d1ebb1ec"
+  }
+}

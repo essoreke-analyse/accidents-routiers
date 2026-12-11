@@ -1,0 +1,3990 @@
+{
+  "compatibilityLevel": 1550,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"mart_accidents\",\"mart_usagers\",\"indice_departements\",\"departements\",\"_Mesures\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "1"
+      },
+      {
+        "name": "PBIDesktopVersion",
+        "value": "2.138.782.0 (24.11)"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DaxQueryView_Desktop\",\"DevMode\"]"
+      }
+    ],
+    "culture": "fr-FR",
+    "cultures": [
+      {
+        "name": "fr-FR",
+        "linguisticMetadata": {
+          "content": {
+            "Entities": {
+              "constats.n": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "constats",
+                    "ConceptualProperty": "N"
+                  }
+                },
+                "State": "Generated"
+              },
+              "departements.nom_departement": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "departements",
+                    "ConceptualProperty": "nom_departement"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Département": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "mart_accidents.nom_commune": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "mart_accidents",
+                    "ConceptualProperty": "nom_commune"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Commune": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "mart_accidents.route": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "mart_accidents",
+                    "ConceptualProperty": "route"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Route": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.accidents": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Accidents"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Accidents": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.accidents_mortels": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Accidents mortels"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Accidents mortels": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.carte_indice": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Carte indice"
+                  }
+                },
+                "State": "Generated"
+              },
+              "table_mesures.indice": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Indice"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "tués / attendus": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  },
+                  {
+                    "tués observés / attendus": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.indice_liste": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Indice (liste)"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Indice": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.lecture_liste": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Lecture (liste)"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Lecture": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.part_accidents_mortels": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Part accidents mortels"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "des accidents, 2021-2025": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.part_accidents_mortels_france": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Part accidents mortels France"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "France": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.part_des_tués": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Part des tués"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Département choisi": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.part_des_tués_france": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Part des tués France"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "France": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.part_piétons_parmi_les_tués": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Part piétons parmi les tués"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "des tués": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.part_piétons_parmi_les_tués_france": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Part piétons parmi les tués France"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "France": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.part_tués_en_agglomération": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Part tués en agglomération"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "des tués": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.part_tués_en_agglomération_france": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Part tués en agglomération France"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "France": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.signal": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Signal"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "lecture": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.taux_liste": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Taux (liste)"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Tués par million d'habitants et par an": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.texte_constat": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Texte constat"
+                  }
+                },
+                "State": "Generated"
+              },
+              "table_mesures.tués": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Tués"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "tués, 2021-2025": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  },
+                  {
+                    "Tués": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  },
+                  {
+                    "tués en cinq ans": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.tués_attendus": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Tués attendus"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "tués attendus": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.tués_attendus_liste": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Tués attendus (liste)"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Tués attendus": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.tués_base_100": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Tués base 100"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Département choisi": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.tués_dernière_année": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Tués dernière année"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "tués": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  },
+                  {
+                    "tués sur l'année": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.tués_fiche": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Tués (fiche)"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Tués": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.tués_france_base_100": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Tués France base 100"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "France": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.tués_liste": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Tués (liste)"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Tués observés": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.tués_observés_20212025": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Tués observés 2021-2025"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "tués observés": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.tués_par_million_dhabitants": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Tués par million d'habitants"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "tués / million hab. / an": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.tués_par_million_france": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Tués par million France"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "France": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "table_mesures.usagers_tués": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Usagers tués"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Tués (département choisi)": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              }
+            },
+            "Language": "en-US",
+            "Version": "2.0.0"
+          },
+          "contentType": "json"
+        }
+      }
+    ],
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "relationships": [
+      {
+        "name": "5f0ca1a8-9a88-426e-8263-149c4cb8e993",
+        "fromColumn": "date_accident",
+        "fromTable": "mart_accidents",
+        "joinOnDateBehavior": "datePartOnly",
+        "toColumn": "Date",
+        "toTable": "LocalDateTable_2859b0e3-d1e6-4a60-837b-0c3ee9d258b6"
+      },
+      {
+        "name": "9175171d-c523-4464-9a10-adc064b93116",
+        "fromColumn": "date_accident",
+        "fromTable": "mart_usagers",
+        "joinOnDateBehavior": "datePartOnly",
+        "toColumn": "Date",
+        "toTable": "LocalDateTable_db46b9df-3679-4b88-9c3e-db75848b0b0c"
+      },
+      {
+        "name": "52981e97-7416-495c-9b97-20560bfd2f3a",
+        "fromColumn": "date_calcul",
+        "fromTable": "indice_departements",
+        "joinOnDateBehavior": "datePartOnly",
+        "toColumn": "Date",
+        "toTable": "LocalDateTable_4fa87631-c48c-4369-8c44-1ead9080d1a4"
+      },
+      {
+        "name": "AutoDetected_b68a6070-41ba-4242-afb0-64f2f9360d15",
+        "fromColumn": "num_acc",
+        "fromTable": "mart_usagers",
+        "toColumn": "num_acc",
+        "toTable": "mart_accidents"
+      },
+      {
+        "name": "AutoDetected_1ee09046-8503-4f37-8784-8618cbeb61d3",
+        "crossFilteringBehavior": "bothDirections",
+        "fromCardinality": "one",
+        "fromColumn": "code_departement",
+        "fromTable": "indice_departements",
+        "toColumn": "code_departement",
+        "toTable": "departements"
+      },
+      {
+        "name": "32b27cf4-0b1c-f344-7247-1201105391e6",
+        "fromColumn": "departement",
+        "fromTable": "mart_accidents",
+        "toColumn": "code_departement",
+        "toTable": "departements"
+      }
+    ],
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "mart_accidents",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          },
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          }
+        ],
+        "columns": [
+          {
+            "name": "num_acc",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "4c869079-9e6e-4b06-9331-8aa687cc8e20",
+            "sourceColumn": "num_acc",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "annee",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "3fc04410-d943-40f0-93dd-bfe6fdc7f9fa",
+            "sourceColumn": "annee",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "date_accident",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "Long Date",
+            "lineageTag": "cb0c0696-b015-420f-afbb-3d161d7279b9",
+            "sourceColumn": "date_accident",
+            "summarizeBy": "none",
+            "variations": [
+              {
+                "name": "Variation",
+                "defaultHierarchy": {
+                  "hierarchy": "Hiérarchie de dates",
+                  "table": "LocalDateTable_2859b0e3-d1e6-4a60-837b-0c3ee9d258b6"
+                },
+                "isDefault": true,
+                "relationship": "5f0ca1a8-9a88-426e-8263-149c4cb8e993"
+              }
+            ]
+          },
+          {
+            "name": "heure_accident",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Time"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "Long Time",
+            "lineageTag": "53eeed3d-00bc-4dfd-a198-87789eb9617b",
+            "sourceColumn": "heure_accident",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "departement",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "39a45045-4567-405e-9952-5bb5c723deff",
+            "sourceColumn": "departement",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "commune",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "d3fa857e-c999-485b-be8c-2c337cd6f78e",
+            "sourceColumn": "commune",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "latitude",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "f836613c-18f7-4a8d-ae5a-02373bd3e9f3",
+            "sourceColumn": "latitude",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "longitude",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "cd679d05-4cc0-44d4-9d6b-54fa91a6fc39",
+            "sourceColumn": "longitude",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "agglomeration",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "e93b8718-70bc-410f-9db0-9926dd8f19f7",
+            "sourceColumn": "agglomeration",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "categorie_route",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "7600102a-f498-4f0e-9500-6527d071f348",
+            "sourceColumn": "categorie_route",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "vitesse_max",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "6db53cee-2d71-4f56-9edc-37434ba07b6e",
+            "sourceColumn": "vitesse_max",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "luminosite",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "e6016a82-7226-4834-9b96-40961dbca140",
+            "sourceColumn": "luminosite",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "meteo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "3476277b-20b2-4443-9b8d-7c1f9fcc66b5",
+            "sourceColumn": "meteo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "type_collision",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "a8323c8a-8c79-49f7-9c0f-f058721d180c",
+            "sourceColumn": "type_collision",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nb_usagers",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "f3fcdeae-b9e2-4992-b539-30541dc898a9",
+            "sourceColumn": "nb_usagers",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "nb_vehicules",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "022127a8-509e-4fe8-8bf7-98c797b351ef",
+            "sourceColumn": "nb_vehicules",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "nb_tues",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "144f1d76-cb97-4b79-9901-50028283c3fe",
+            "sourceColumn": "nb_tues",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "nb_blesses_hospitalises",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "13e36ec9-2fed-4400-b3b1-b8318e3b8195",
+            "sourceColumn": "nb_blesses_hospitalises",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "nb_blesses_legers",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "f402f1c4-1c59-4d34-9fba-ca76ac8ebe87",
+            "sourceColumn": "nb_blesses_legers",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "nb_gravite_inconnue",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "94ee2253-d64c-40df-a8ef-c785fa2d4a1a",
+            "sourceColumn": "nb_gravite_inconnue",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "est_mortel",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "52e11920-0c65-4aa2-a2f4-4ade6c840102",
+            "sourceColumn": "est_mortel",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "implique_pieton",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "e3d4477f-da1d-4ce7-89c6-8db792f304ee",
+            "sourceColumn": "implique_pieton",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "implique_velo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "160d7aec-a886-45cc-84dc-40c1a566a0ed",
+            "sourceColumn": "implique_velo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "implique_deux_roues_motorise",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "193866bb-8891-435f-9b6c-0b71ac738990",
+            "sourceColumn": "implique_deux_roues_motorise",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "implique_poids_lourd",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "993bb6a4-85a3-4e7f-954a-ef76f491b185",
+            "sourceColumn": "implique_poids_lourd",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nom_commune",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "76beb52f-4e6f-42df-9d8f-460e79477c4b",
+            "sourceColumn": "nom_commune",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "voie",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "20be7585-1f81-45a8-a4f4-740662f2b69c",
+            "sourceColumn": "voie",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "route",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "44664007-6285-4f86-99c1-56f4633bbd8a",
+            "sourceColumn": "route",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "ab654959-d55c-4441-8f11-4acaf695d192",
+        "partitions": [
+          {
+            "name": "mart_accidents",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = GoogleBigQuery.Database(),",
+                "    #\"accidents-routiers\" = Source{[Name=\"accidents-routiers\"]}[Data],",
+                "    marts_Schema = #\"accidents-routiers\"{[Name=\"marts\",Kind=\"Schema\"]}[Data],",
+                "    mart_accidents_Table = marts_Schema{[Name=\"mart_accidents\",Kind=\"Table\"]}[Data]",
+                "in",
+                "    mart_accidents_Table"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DateTableTemplate_4494ade6-bf0c-4c53-a18e-f186450b3181",
+        "annotations": [
+          {
+            "name": "__PBI_TemplateDateTable",
+            "value": "true"
+          },
+          {
+            "name": "DefaultItem",
+            "value": "DateHierarchy"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataCategory": "PaddedDateTableDates",
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "a67c7258-c72f-40c3-a796-206cead6eb40",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Année",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ],
+            "dataCategory": "Years",
+            "dataType": "int64",
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "afd6fa43-028c-45ef-bfd5-bb0bec299194",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "NoMois",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ],
+            "dataCategory": "MonthOfYear",
+            "dataType": "int64",
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "97a1f90c-2b88-4237-abbc-2fa0475a8ef0",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Mois",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ],
+            "dataCategory": "Months",
+            "dataType": "string",
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "isHidden": true,
+            "lineageTag": "7d9b5337-c2bd-42a2-b94f-4714051e6ba6",
+            "sortByColumn": "NoMois",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "NoTrimestre",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ],
+            "dataCategory": "QuarterOfYear",
+            "dataType": "int64",
+            "expression": "INT(([NoMois] + 2) / 3)",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "a08eb7d4-b722-4a2b-932f-59f9febb92bf",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Trimestre",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ],
+            "dataCategory": "Quarters",
+            "dataType": "string",
+            "expression": "\"Qtr \" & [NoTrimestre]",
+            "isHidden": true,
+            "lineageTag": "501220c2-445b-44f8-b959-81fd1d8f0cd2",
+            "sortByColumn": "NoTrimestre",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Jour",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ],
+            "dataCategory": "DayOfMonth",
+            "dataType": "int64",
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "89cbf1ac-3401-4dff-97b3-50bbd3e3c453",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Hiérarchie de dates",
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ],
+            "levels": [
+              {
+                "name": "Année",
+                "column": "Année",
+                "lineageTag": "b07869d9-bccc-43f9-8e59-63225a08dc81",
+                "ordinal": 0
+              },
+              {
+                "name": "Trimestre",
+                "column": "Trimestre",
+                "lineageTag": "146a147f-c387-44a6-8cf2-be2912b66310",
+                "ordinal": 1
+              },
+              {
+                "name": "Mois",
+                "column": "Mois",
+                "lineageTag": "c7e7f0c1-2082-4ce2-902d-6878157fedd7",
+                "ordinal": 2
+              },
+              {
+                "name": "Jour",
+                "column": "Jour",
+                "lineageTag": "7a98e68b-e44b-432d-b7b4-bac20b0b000b",
+                "ordinal": 3
+              }
+            ],
+            "lineageTag": "3609e2df-5f50-4901-a99a-8e12f824167d"
+          }
+        ],
+        "isHidden": true,
+        "isPrivate": true,
+        "lineageTag": "b55454cc-49d8-4d19-a37e-d5cdbab6651d",
+        "partitions": [
+          {
+            "name": "DateTableTemplate_4494ade6-bf0c-4c53-a18e-f186450b3181",
+            "mode": "import",
+            "source": {
+              "expression": "Calendar(Date(2015,1,1), Date(2015,1,1))",
+              "type": "calculated"
+            }
+          }
+        ]
+      },
+      {
+        "name": "LocalDateTable_2859b0e3-d1e6-4a60-837b-0c3ee9d258b6",
+        "annotations": [
+          {
+            "name": "__PBI_LocalDateTable",
+            "value": "true"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataCategory": "PaddedDateTableDates",
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "d6c958dc-02ff-48f5-82ce-6b17cdd88a92",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Année",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ],
+            "dataCategory": "Years",
+            "dataType": "int64",
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "aba603bc-cdaa-422d-8014-177f546db8c9",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "NoMois",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ],
+            "dataCategory": "MonthOfYear",
+            "dataType": "int64",
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "b5cac66c-835b-41ca-b6da-d004df651711",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Mois",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ],
+            "dataCategory": "Months",
+            "dataType": "string",
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "isHidden": true,
+            "lineageTag": "468afeeb-fcf2-424f-9787-f4f613912f72",
+            "sortByColumn": "NoMois",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "NoTrimestre",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ],
+            "dataCategory": "QuarterOfYear",
+            "dataType": "int64",
+            "expression": "INT(([NoMois] + 2) / 3)",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "17d249a0-f939-46ba-8ed4-50748f30a53b",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Trimestre",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ],
+            "dataCategory": "Quarters",
+            "dataType": "string",
+            "expression": "\"Qtr \" & [NoTrimestre]",
+            "isHidden": true,
+            "lineageTag": "e8d00c53-5143-459f-bdb4-05e8be866f07",
+            "sortByColumn": "NoTrimestre",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Jour",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ],
+            "dataCategory": "DayOfMonth",
+            "dataType": "int64",
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "e4c682a1-1a08-4f65-b37a-ffc2bf2d3286",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Hiérarchie de dates",
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ],
+            "levels": [
+              {
+                "name": "Année",
+                "column": "Année",
+                "lineageTag": "6f6eb77d-e589-4917-afc9-9b8f40fefea0",
+                "ordinal": 0
+              },
+              {
+                "name": "Trimestre",
+                "column": "Trimestre",
+                "lineageTag": "4e39c35b-f022-4721-9520-02bbe388656e",
+                "ordinal": 1
+              },
+              {
+                "name": "Mois",
+                "column": "Mois",
+                "lineageTag": "5410a3eb-1c39-4af9-9909-0fdf496e0806",
+                "ordinal": 2
+              },
+              {
+                "name": "Jour",
+                "column": "Jour",
+                "lineageTag": "892c87fd-abf5-41d5-8795-a743201f2006",
+                "ordinal": 3
+              }
+            ],
+            "lineageTag": "b91c7506-78e6-4817-a05c-b3593920b537"
+          }
+        ],
+        "isHidden": true,
+        "lineageTag": "b8ff5501-1f7a-4bb5-aa25-5144b3c13570",
+        "partitions": [
+          {
+            "name": "LocalDateTable_2859b0e3-d1e6-4a60-837b-0c3ee9d258b6",
+            "mode": "import",
+            "source": {
+              "expression": "Calendar(Date(Year(MIN('mart_accidents'[date_accident])), 1, 1), Date(Year(MAX('mart_accidents'[date_accident])), 12, 31))",
+              "type": "calculated"
+            }
+          }
+        ],
+        "showAsVariationsOnly": true
+      },
+      {
+        "name": "mart_usagers",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "id_usager",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "fd66fa85-c9f9-4e89-ba66-375a028076f0",
+            "sourceColumn": "id_usager",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "num_acc",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "30649190-b136-41ea-b274-7dc2d5399e5b",
+            "sourceColumn": "num_acc",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "id_vehicule",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "059e3f7b-622b-4878-a31e-6e0152a2e6b1",
+            "sourceColumn": "id_vehicule",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "annee",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "03fd77f2-d823-47de-9397-d434ed1f565b",
+            "sourceColumn": "annee",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "date_accident",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "Long Date",
+            "lineageTag": "02fe36ce-36f8-447e-9175-4e5be67f0ce4",
+            "sourceColumn": "date_accident",
+            "summarizeBy": "none",
+            "variations": [
+              {
+                "name": "Variation",
+                "defaultHierarchy": {
+                  "hierarchy": "Hiérarchie de dates",
+                  "table": "LocalDateTable_db46b9df-3679-4b88-9c3e-db75848b0b0c"
+                },
+                "isDefault": true,
+                "relationship": "9175171d-c523-4464-9a10-adc064b93116"
+              }
+            ]
+          },
+          {
+            "name": "heure_accident",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Time"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "Long Time",
+            "lineageTag": "abfc4075-f7c7-48ed-a1bf-9e6f6564bb71",
+            "sourceColumn": "heure_accident",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "heure",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "7baac984-f68a-4fdf-87db-638c7f925492",
+            "sourceColumn": "heure",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "est_weekend",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "b0fff85d-95e3-40a6-b604-0571a6f1e890",
+            "sourceColumn": "est_weekend",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "departement",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "288a9995-bb3c-4396-bb0f-735a32e87f3b",
+            "sourceColumn": "departement",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "latitude",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "960d3c3a-9f11-4fc8-ab0d-40ea1b4ab4cf",
+            "sourceColumn": "latitude",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "longitude",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "c859f742-37be-40d7-a267-60ec17776f71",
+            "sourceColumn": "longitude",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "agglomeration",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "2a63c458-c9a4-4741-bdf5-e3b4c4a2afc1",
+            "sourceColumn": "agglomeration",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "intersection",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "84e9a910-2f24-4130-bcee-bedc3a4bcec1",
+            "sourceColumn": "intersection",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "categorie_route",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "e76ca019-c7dd-4600-a3b0-e3bdef72e8f3",
+            "sourceColumn": "categorie_route",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "vitesse_max",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "a10d8295-56fe-47ae-b42c-8d40ae3328ec",
+            "sourceColumn": "vitesse_max",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "nb_lieux",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "9cbec8f2-24a1-4d8e-bba7-340d28dff3d4",
+            "sourceColumn": "nb_lieux",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "trace_route",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "7ec15ef3-45f3-42f1-af54-fcb900833e85",
+            "sourceColumn": "trace_route",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "profil_route",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "c1e5fec7-6d07-4e49-94f7-dcad59a1d203",
+            "sourceColumn": "profil_route",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "luminosite",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "a28f74d7-4e52-4ff4-9b71-018e371afff2",
+            "sourceColumn": "luminosite",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "meteo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "57960c05-6ba2-4431-9e56-d9f4f7e3243b",
+            "sourceColumn": "meteo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "surface",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "dd7134e2-315b-416c-b2b7-ed0371496fe2",
+            "sourceColumn": "surface",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "type_collision",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "ffcbe7a4-309d-4e2e-be43-9297be0f04e4",
+            "sourceColumn": "type_collision",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "code_categorie_vehicule",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "d5e09f68-ecbd-43cd-ab76-d0e7ca2bfb7d",
+            "sourceColumn": "code_categorie_vehicule",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "categorie_vehicule",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "f5fd5a39-b829-4202-bb47-c6d6c2e2e068",
+            "sourceColumn": "categorie_vehicule",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "obstacle_fixe",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "cf0c2c3d-0eec-465c-aa28-47ea0d4819a8",
+            "sourceColumn": "obstacle_fixe",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "obstacle_mobile",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "eb214f70-b34f-4211-96d5-9921b5910519",
+            "sourceColumn": "obstacle_mobile",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "manoeuvre",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "b179846e-0d67-47dd-8a56-8b993b5ac8ac",
+            "sourceColumn": "manoeuvre",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "categorie_usager",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "38ff3509-e088-4a8e-9066-3057566dc40d",
+            "sourceColumn": "categorie_usager",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sexe",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "9a9a5fdd-88ce-4a5b-9fbc-c3728e694437",
+            "sourceColumn": "sexe",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "age",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "6bddc839-297e-40a6-a065-2dd0efdfb1dc",
+            "sourceColumn": "age",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "motif_trajet",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "df52c787-5cfb-4b3c-8cdf-91018628ab56",
+            "sourceColumn": "motif_trajet",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "equipement_principal",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "54e92d67-5a75-450a-97bd-bec909555284",
+            "sourceColumn": "equipement_principal",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "gravite",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "199d5587-8955-46db-86df-58def041d7d3",
+            "sourceColumn": "gravite",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "est_tue",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "d1da4d9f-fb1e-40a7-9558-d222fdb11b66",
+            "sourceColumn": "est_tue",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "tranche_horaire",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "9ab698a0-d430-4c40-ab34-c062544597f0",
+            "sourceColumn": "tranche_horaire",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "tranche_vitesse",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "728c523c-c04a-4431-b019-1a8372604818",
+            "sourceColumn": "tranche_vitesse",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "tranche_age",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "35113bb6-fd36-4f8c-8596-0d452f4cd16b",
+            "sourceColumn": "tranche_age",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "groupe_vehicule",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "2e1ed2b3-6c42-4c84-bfed-6aaff570b3ba",
+            "sourceColumn": "groupe_vehicule",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mode_deplacement",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "31fb5743-1c1b-44b9-9322-dbf2ccbe5be5",
+            "sourceColumn": "mode_deplacement",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "4a600a98-8356-4937-9bd4-470990f56042",
+        "partitions": [
+          {
+            "name": "mart_usagers",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = GoogleBigQuery.Database(),",
+                "    #\"accidents-routiers\" = Source{[Name=\"accidents-routiers\"]}[Data],",
+                "    marts_Schema = #\"accidents-routiers\"{[Name=\"marts\",Kind=\"Schema\"]}[Data],",
+                "    mart_usagers_Table = marts_Schema{[Name=\"mart_usagers\",Kind=\"Table\"]}[Data]",
+                "in",
+                "    mart_usagers_Table"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "LocalDateTable_db46b9df-3679-4b88-9c3e-db75848b0b0c",
+        "annotations": [
+          {
+            "name": "__PBI_LocalDateTable",
+            "value": "true"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataCategory": "PaddedDateTableDates",
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "dbd4d569-0f19-4ec0-812e-52fa22e494ec",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Année",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ],
+            "dataCategory": "Years",
+            "dataType": "int64",
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "e2374042-81f6-4ff6-9b9d-66259868472a",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "NoMois",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ],
+            "dataCategory": "MonthOfYear",
+            "dataType": "int64",
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "440bf338-0023-4f16-bcf6-9bfae372a6ea",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Mois",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ],
+            "dataCategory": "Months",
+            "dataType": "string",
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "isHidden": true,
+            "lineageTag": "95910d5d-3d26-4f3c-a3e5-4cde6ac509b8",
+            "sortByColumn": "NoMois",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "NoTrimestre",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ],
+            "dataCategory": "QuarterOfYear",
+            "dataType": "int64",
+            "expression": "INT(([NoMois] + 2) / 3)",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "fc74ab4b-49a7-4228-9f1e-1cd78c7574f7",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Trimestre",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ],
+            "dataCategory": "Quarters",
+            "dataType": "string",
+            "expression": "\"Qtr \" & [NoTrimestre]",
+            "isHidden": true,
+            "lineageTag": "ed738127-1177-456e-b9d1-604c81b84c7b",
+            "sortByColumn": "NoTrimestre",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Jour",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ],
+            "dataCategory": "DayOfMonth",
+            "dataType": "int64",
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "a7e000b6-064c-4e9d-9eb5-1f3502a0e9c2",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Hiérarchie de dates",
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ],
+            "levels": [
+              {
+                "name": "Année",
+                "column": "Année",
+                "lineageTag": "f7a949e6-ffe1-4d4b-9c50-91c37894c524",
+                "ordinal": 0
+              },
+              {
+                "name": "Trimestre",
+                "column": "Trimestre",
+                "lineageTag": "1cc37e9c-8fcd-488d-a7d6-9f3c9d670130",
+                "ordinal": 1
+              },
+              {
+                "name": "Mois",
+                "column": "Mois",
+                "lineageTag": "b6d6a56f-db2d-440e-9025-0c274a0d5204",
+                "ordinal": 2
+              },
+              {
+                "name": "Jour",
+                "column": "Jour",
+                "lineageTag": "9d989ed5-4c02-440f-8710-95d0938d2f42",
+                "ordinal": 3
+              }
+            ],
+            "lineageTag": "4b6f7b28-bd35-4380-a8cc-6311df01869b"
+          }
+        ],
+        "isHidden": true,
+        "lineageTag": "b77230eb-2ce3-463c-a198-a0662f7b8e69",
+        "partitions": [
+          {
+            "name": "LocalDateTable_db46b9df-3679-4b88-9c3e-db75848b0b0c",
+            "mode": "import",
+            "source": {
+              "expression": "Calendar(Date(Year(MIN('mart_usagers'[date_accident])), 1, 1), Date(Year(MAX('mart_usagers'[date_accident])), 12, 31))",
+              "type": "calculated"
+            }
+          }
+        ],
+        "showAsVariationsOnly": true
+      },
+      {
+        "name": "indice_departements",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "code_departement",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "84da1d36-3fa4-4cb5-92e9-1727710e9c73",
+            "sourceColumn": "code_departement",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nom_departement",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "07b8b561-eda7-46e3-972f-acda93a5d227",
+            "sourceColumn": "nom_departement",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "zone",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "08f80a0f-3d68-4bd8-97a9-d60b9d4df9d5",
+            "sourceColumn": "zone",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "periode",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "65bbda2e-305a-4906-a1f6-8be113817496",
+            "sourceColumn": "periode",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "usagers",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "a83b30be-a52d-4025-99e8-653232909c04",
+            "sourceColumn": "usagers",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "tues",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "b26884f6-318d-4e48-ad08-5830827b493a",
+            "sourceColumn": "tues",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "tues_attendus",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "4e76446f-85ba-41ca-a971-b6a31a327e0c",
+            "sourceColumn": "tues_attendus",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "ecart_tues",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "f103ebae-720c-4190-b1e7-44cc195a1c11",
+            "sourceColumn": "ecart_tues",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "indice",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "1fb49378-926b-4e35-91c5-91451e6be693",
+            "sourceColumn": "indice",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "indice_ic_bas",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "88672a1a-ae7c-4f6b-a569-5e21d856c941",
+            "sourceColumn": "indice_ic_bas",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "indice_ic_haut",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "55a708ae-5144-4f7b-8262-18f904ec4ede",
+            "sourceColumn": "indice_ic_haut",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "signal",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "c8f101a7-4ae4-4b33-8858-3ceb06739f93",
+            "sourceColumn": "signal",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "date_calcul",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "lineageTag": "d8666e28-138e-460a-a199-508883b69351",
+            "sourceColumn": "date_calcul",
+            "summarizeBy": "none",
+            "variations": [
+              {
+                "name": "Variation",
+                "defaultHierarchy": {
+                  "hierarchy": "Hiérarchie de dates",
+                  "table": "LocalDateTable_4fa87631-c48c-4369-8c44-1ead9080d1a4"
+                },
+                "isDefault": true,
+                "relationship": "52981e97-7416-495c-9b97-20560bfd2f3a"
+              }
+            ]
+          }
+        ],
+        "lineageTag": "c548cca8-3607-4692-8349-ab84c9cf20fd",
+        "partitions": [
+          {
+            "name": "indice_departements",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = GoogleBigQuery.Database(),",
+                "    #\"accidents-routiers\" = Source{[Name=\"accidents-routiers\"]}[Data],",
+                "    analyse_Schema = #\"accidents-routiers\"{[Name=\"analyse\",Kind=\"Schema\"]}[Data],",
+                "    indice_departements_Table = analyse_Schema{[Name=\"indice_departements\",Kind=\"Table\"]}[Data]",
+                "in",
+                "    indice_departements_Table"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "LocalDateTable_4fa87631-c48c-4369-8c44-1ead9080d1a4",
+        "annotations": [
+          {
+            "name": "__PBI_LocalDateTable",
+            "value": "true"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataCategory": "PaddedDateTableDates",
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "d9790230-af3e-4660-b63c-78c2ecc366cb",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Année",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ],
+            "dataCategory": "Years",
+            "dataType": "int64",
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "8c6e24ff-f4d7-47af-9266-1de571b73718",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "NoMois",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ],
+            "dataCategory": "MonthOfYear",
+            "dataType": "int64",
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "5a1ba4c5-242b-4334-ba17-3a7c346c79a6",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Mois",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ],
+            "dataCategory": "Months",
+            "dataType": "string",
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "isHidden": true,
+            "lineageTag": "27760664-56a0-4d0c-9cf6-887caeec47db",
+            "sortByColumn": "NoMois",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "NoTrimestre",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ],
+            "dataCategory": "QuarterOfYear",
+            "dataType": "int64",
+            "expression": "INT(([NoMois] + 2) / 3)",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "0f3bdbbf-fb50-43b4-9e9e-48794329acf7",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Trimestre",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ],
+            "dataCategory": "Quarters",
+            "dataType": "string",
+            "expression": "\"Qtr \" & [NoTrimestre]",
+            "isHidden": true,
+            "lineageTag": "3ecc2749-6622-45c3-ad92-0d955b066621",
+            "sortByColumn": "NoTrimestre",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Jour",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ],
+            "dataCategory": "DayOfMonth",
+            "dataType": "int64",
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "24fe7496-bc2e-4d85-a485-a54a5c9d00ef",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Hiérarchie de dates",
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ],
+            "levels": [
+              {
+                "name": "Année",
+                "column": "Année",
+                "lineageTag": "61930115-588d-4ef9-90ef-2d543a3132f8",
+                "ordinal": 0
+              },
+              {
+                "name": "Trimestre",
+                "column": "Trimestre",
+                "lineageTag": "662c2c4d-a834-4758-a2d6-973093500dac",
+                "ordinal": 1
+              },
+              {
+                "name": "Mois",
+                "column": "Mois",
+                "lineageTag": "5b7605c3-c669-4980-8424-61f4b040a866",
+                "ordinal": 2
+              },
+              {
+                "name": "Jour",
+                "column": "Jour",
+                "lineageTag": "f7b510ab-8849-4540-9320-9e2712fa67eb",
+                "ordinal": 3
+              }
+            ],
+            "lineageTag": "2c7ca61c-e468-481f-9765-d3eaaf8e1f7c"
+          }
+        ],
+        "isHidden": true,
+        "lineageTag": "8d1ac950-fa0e-4487-aa96-74f49ca6b7a2",
+        "partitions": [
+          {
+            "name": "LocalDateTable_4fa87631-c48c-4369-8c44-1ead9080d1a4",
+            "mode": "import",
+            "source": {
+              "expression": "Calendar(Date(Year(MIN('indice_departements'[date_calcul])), 1, 1), Date(Year(MAX('indice_departements'[date_calcul])), 12, 31))",
+              "type": "calculated"
+            }
+          }
+        ],
+        "showAsVariationsOnly": true
+      },
+      {
+        "name": "departements",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "code_departement",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "d0603e7c-9d6e-4cd6-b5a5-9ba5b2dd02cb",
+            "sourceColumn": "code_departement",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nom_departement",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "d4b91def-185e-40a7-80aa-81ca1c4ce0cc",
+            "sourceColumn": "nom_departement",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "zone",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "ceaf7464-0133-4f8b-a4d4-523824ed2056",
+            "sourceColumn": "zone",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "population",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "0bcbc5d8-17b9-46de-8f84-6bb9c35af0ea",
+            "sourceColumn": "population",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "c92e21bb-5231-4c1c-82b8-71a4e1fa7d98",
+        "partitions": [
+          {
+            "name": "departements",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = GoogleBigQuery.Database(),",
+                "    #\"accidents-routiers\" = Source{[Name=\"accidents-routiers\"]}[Data],",
+                "    referentiel_Schema = #\"accidents-routiers\"{[Name=\"referentiel\",Kind=\"Schema\"]}[Data],",
+                "    departements_Table = referentiel_Schema{[Name=\"departements\",Kind=\"Table\"]}[Data]",
+                "in",
+                "    departements_Table"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "_Mesures",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Colonne 1",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "62c3ba5d-8940-45a2-b2c6-bb91f81b05cf",
+            "sourceColumn": "Colonne 1",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "fe2f2e0a-c717-407b-93e9-c1dac9f8be2a",
+        "measures": [
+          {
+            "name": "Tués",
+            "expression": [
+              "SUM ( mart_accidents[nb_tues] )",
+              "    "
+            ],
+            "formatString": "#,0",
+            "lineageTag": "ff7b728f-22cc-4196-b81b-8e42a3303f29"
+          },
+          {
+            "name": "Accidents",
+            "expression": [
+              "COUNTROWS ( mart_accidents )",
+              "    "
+            ],
+            "formatString": "#,0",
+            "lineageTag": "5d46a1da-02d2-4209-8a33-8e09c2d23c27"
+          },
+          {
+            "name": "Accidents mortels",
+            "expression": [
+              "CALCULATE ( [Accidents], mart_accidents[est_mortel] = TRUE () )",
+              "    "
+            ],
+            "formatString": "#,0",
+            "lineageTag": "4d2b23ae-a161-453f-9609-a7078b14b7ab"
+          },
+          {
+            "name": "Part accidents mortels",
+            "expression": [
+              "DIVIDE ( [Accidents mortels], [Accidents] )",
+              "    "
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "3ba19b08-c8c2-4b73-99e0-28a2b2f6ebaa"
+          },
+          {
+            "name": "Tués France",
+            "expression": [
+              "CALCULATE ( [Tués], REMOVEFILTERS ( departements ) )",
+              "    "
+            ],
+            "formatString": "#,0",
+            "lineageTag": "0460fa83-2851-4e0c-954f-de265544b669"
+          },
+          {
+            "name": "Accidents France",
+            "expression": [
+              "CALCULATE ( [Accidents], REMOVEFILTERS ( departements ) )",
+              "    "
+            ],
+            "formatString": "#,0",
+            "lineageTag": "bb3b69b8-3f48-491c-8c2c-e4d2298335b9"
+          },
+          {
+            "name": "Part accidents mortels France",
+            "expression": [
+              "CALCULATE ( [Part accidents mortels], REMOVEFILTERS ( departements ) )",
+              "    "
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "aea4d32f-3fb4-4bc4-a8db-618cd1e854c2"
+          },
+          {
+            "name": "Tués 2021",
+            "expression": [
+              "CALCULATE ( [Tués], REMOVEFILTERS ( mart_accidents[annee] ), mart_accidents[annee] = 2021 )",
+              "    "
+            ],
+            "formatString": "#,0",
+            "lineageTag": "f9555fdd-5eb8-46ab-9422-fd1621054838"
+          },
+          {
+            "name": "Tués France 2021",
+            "expression": [
+              "CALCULATE ( [Tués 2021], REMOVEFILTERS ( departements ) )",
+              "    "
+            ],
+            "formatString": "#,0",
+            "lineageTag": "04e62d91-4476-4b8d-ac95-b6f0c8033548"
+          },
+          {
+            "name": "Évolution tués depuis 2021",
+            "expression": [
+              "DIVIDE ( [Tués] - [Tués 2021], [Tués 2021] )",
+              "    "
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "1f7d6401-113c-40a2-8632-441be718d9f6"
+          },
+          {
+            "name": "Évolution tués France depuis 2021",
+            "expression": [
+              "DIVIDE ( [Tués France] - [Tués France 2021], [Tués France 2021] )",
+              "    "
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "8182be1f-f85c-4da1-93ea-caafd5474bd7"
+          },
+          {
+            "name": "Tués base 100",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "expression": [
+              "DIVIDE ( [Tués], [Tués 2021] ) * 100",
+              "    "
+            ],
+            "formatString": "0",
+            "lineageTag": "fa46c5cc-a344-4b71-816b-1984167175e4"
+          },
+          {
+            "name": "Tués France base 100",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "expression": [
+              "DIVIDE ( [Tués France], [Tués France 2021] ) * 100",
+              "    "
+            ],
+            "formatString": "0",
+            "lineageTag": "9513fc88-f12f-49f1-9712-ff792c2c91e5"
+          },
+          {
+            "name": "Indice",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "expression": "DIVIDE ( SUM ( indice_departements[tues] ), SUM ( indice_departements[tues_attendus] ) )",
+            "formatString": "0.00",
+            "lineageTag": "9100cc6d-10dd-4c13-a445-2e39a0092d8b"
+          },
+          {
+            "name": "Tués attendus",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "expression": "SUM ( indice_departements[tues_attendus] )",
+            "formatString": "#,0",
+            "lineageTag": "f444aa59-d4ce-4f7e-82d3-9f178a626287"
+          },
+          {
+            "name": "Tués observés 2021-2025",
+            "expression": "SUM ( indice_departements[tues] )",
+            "formatString": "#,0",
+            "lineageTag": "113f7bcb-cd38-4c24-a00b-aaa009feef3b"
+          },
+          {
+            "name": "Signal",
+            "expression": "IF ( HASONEVALUE ( departements[code_departement] ), SELECTEDVALUE ( indice_departements[signal] ), \"Référence : France entière\" )",
+            "lineageTag": "cdf20d4c-661c-4dc2-96df-82132a8b762c"
+          },
+          {
+            "name": "Usagers tués",
+            "expression": [
+              "CALCULATE ( COUNTROWS ( mart_usagers ), mart_usagers[est_tue] = TRUE () )",
+              "    "
+            ],
+            "formatString": "#,0",
+            "lineageTag": "f18be0cb-d5a0-4499-bb62-3e7201137540"
+          },
+          {
+            "name": "Part des tués",
+            "expression": [
+              "DIVIDE ( [Usagers tués], CALCULATE ( [Usagers tués], ALLSELECTED ( mart_usagers ) ) )",
+              "    "
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "9c4b18ff-e3f8-4f13-bab8-05ebeb2472f3"
+          },
+          {
+            "name": "Part des tués France",
+            "expression": [
+              "CALCULATE ( [Part des tués], REMOVEFILTERS ( departements ) )",
+              "    "
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "68aa0e19-557f-4004-84e7-7939d1e27ab3"
+          },
+          {
+            "name": "Part tués en agglomération",
+            "expression": [
+              "DIVIDE ( CALCULATE ( [Usagers tués], mart_usagers[agglomeration] = \"En agglomération\" ), [Usagers tués] )",
+              "    "
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "59e92805-f975-453b-bdbf-92e42babc41b"
+          },
+          {
+            "name": "Part tués en agglomération France",
+            "expression": [
+              "CALCULATE ( [Part tués en agglomération], REMOVEFILTERS ( departements ) )",
+              "    "
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "62a119b9-88b9-4a6f-b987-ebe53551b391"
+          },
+          {
+            "name": "Part piétons parmi les tués",
+            "expression": [
+              "DIVIDE ( CALCULATE ( [Usagers tués], mart_usagers[mode_deplacement] = \"Piéton\" ), [Usagers tués] )",
+              "    "
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "9dff4d9c-c1bb-4fb8-a5db-47356bed7a3a"
+          },
+          {
+            "name": "Part piétons parmi les tués France",
+            "expression": [
+              "CALCULATE ( [Part piétons parmi les tués], REMOVEFILTERS ( departements ) )",
+              "    "
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "44a38304-82d3-474f-b735-6850e2bd5ba2"
+          },
+          {
+            "name": "Département",
+            "expression": [
+              "SELECTEDVALUE ( departements[nom_departement], \"France\" )",
+              "    "
+            ],
+            "lineageTag": "c1bb664e-b7fc-4e9a-9bc1-bfe378cceafd"
+          },
+          {
+            "name": "Période",
+            "expression": [
+              "",
+              "        VAR a = SELECTEDVALUE ( mart_accidents[annee] )",
+              "        RETURN IF ( ISBLANK ( a ), \"2021-2025\", FORMAT ( a, \"0\" ) )",
+              "    "
+            ],
+            "lineageTag": "3b6798d4-2503-4f44-b1ae-13f8e912ab92"
+          },
+          {
+            "name": "Titre vue d'ensemble",
+            "expression": [
+              "",
+              "        [Département] & \" : \" & FORMAT ( [Tués], \"#,0\" ) & \" vies perdues sur la route en \" & [Période]",
+              ""
+            ],
+            "lineageTag": "fae1145b-4545-4248-bae3-d134159eaf0a"
+          },
+          {
+            "name": "Année affichée",
+            "expression": [
+              "MAX ( mart_accidents[annee] )",
+              "    "
+            ],
+            "formatString": "0",
+            "lineageTag": "5be7ac05-c5f3-49b9-806d-0baafd76d0fa"
+          },
+          {
+            "name": "Tués dernière année",
+            "expression": [
+              "",
+              "        VAR a = [Année affichée]",
+              "        RETURN CALCULATE ( [Tués], REMOVEFILTERS ( mart_accidents[annee] ), mart_accidents[annee] = a )",
+              "    "
+            ],
+            "formatString": "#,0",
+            "lineageTag": "2925d057-659f-4f3d-ad42-dd53b927e85e"
+          },
+          {
+            "name": "Tués dernière année France",
+            "expression": [
+              "CALCULATE ( [Tués dernière année], REMOVEFILTERS ( departements ) )",
+              "    "
+            ],
+            "formatString": "#,0",
+            "lineageTag": "a2b30402-0579-4ec4-af36-9a4383853ae6"
+          },
+          {
+            "name": "Évolution dernière année",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "expression": [
+              "DIVIDE ( [Tués dernière année] - [Tués 2021], [Tués 2021] )",
+              "    "
+            ],
+            "formatString": "+0.0 %;-0.0 %;0.0 %",
+            "lineageTag": "85c3fa9a-c677-4b4e-b7fb-4417060dd266"
+          },
+          {
+            "name": "Évolution dernière année France",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "expression": [
+              "DIVIDE ( [Tués dernière année France] - [Tués France 2021], [Tués France 2021] )",
+              "    "
+            ],
+            "formatString": "+0.0 %;-0.0 %;0.0 %",
+            "lineageTag": "59a6d820-6ed9-4ed6-bf1d-0031b5a55db4"
+          },
+          {
+            "name": "Titre page",
+            "expression": [
+              "[Département] & \" : \" & FORMAT ( [Tués dernière année], \"#,0\" ) & \" vies perdues sur la route en \" & FORMAT ( [Année affichée], \"0\" )",
+              "    "
+            ],
+            "lineageTag": "2bbb6b25-f6a5-4614-8072-e4aa367c4692"
+          },
+          {
+            "name": "Sous-titre page",
+            "expression": [
+              "",
+              "        FORMAT ( [Évolution dernière année], \"+0 %;-0 %\" ) & \" par rapport à 2021, contre \" & FORMAT ( [Évolution dernière année France], \"+0 %;-0 %\" ) & \" pour la France. Part d'accidents mortels : \" & FORMAT ( [Part accidents mortels], \"0.0 %\" ) & \" (France : \" & FORMAT ( [Part accidents mortels France], \"0.0 %\" ) & \").\"",
+              "    "
+            ],
+            "lineageTag": "a04186b4-4442-4490-b007-1ac5bfae6ad7"
+          },
+          {
+            "name": "Indice (liste)",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "expression": [
+              "MAX ( liste_departements[Indice] )",
+              "    "
+            ],
+            "formatString": "0.00",
+            "lineageTag": "fbafd5b7-e4b0-454a-a90d-dd8adda79a15"
+          },
+          {
+            "name": "Couleur indice",
+            "expression": [
+              "",
+              "        VAR choisi = SELECTEDVALUE ( departements[code_departement] )",
+              "        RETURN SWITCH ( TRUE (), MAX ( liste_departements[Code] ) = choisi, \"#2F5BEA\", MAX ( liste_departements[Signal] ) = \"Pas d'écart net\", \"#D5DAE2\", \"#8F9BAB\" )",
+              "    "
+            ],
+            "lineageTag": "6416797b-752e-4e17-ba66-9b0b45be6fac"
+          },
+          {
+            "name": "Rang indice",
+            "expression": [
+              "",
+              "        VAR choisi = SELECTEDVALUE ( departements[code_departement] )",
+              "        VAR v = CALCULATE ( MAX ( liste_departements[Indice] ), liste_departements[Code] = choisi )",
+              "        RETURN IF ( ISBLANK ( v ), BLANK (), COUNTROWS ( FILTER ( ALL ( liste_departements ), liste_departements[Zone] = \"Métropole\" && liste_departements[Indice] > v ) ) + 1 )",
+              "    "
+            ],
+            "formatString": "0",
+            "lineageTag": "c770872e-f133-4cfa-b5d8-9cfc79982470"
+          },
+          {
+            "name": "Titre comparaison",
+            "expression": [
+              "IF ( NOT HASONEVALUE ( departements[code_departement] ), \"Tués observés et tués attendus, par département\",",
+              "    [Département] & \" : \" & FORMAT ( [Indice], \"0.00\" ) & \" fois le nombre de tués attendu\" )"
+            ],
+            "lineageTag": "bbef47a3-9e88-4bf1-bcce-595b6608b82a"
+          },
+          {
+            "name": "Sous-titre comparaison",
+            "expression": [
+              "IF ( NOT HASONEVALUE ( departements[code_departement] ), \"Choisissez un département pour le situer parmi les 96 départements de métropole (2021-2025).\",",
+              "    FORMAT ( [Tués observés 2021-2025], \"#,0\" ) & \" tués en cinq ans pour \" & FORMAT ( [Tués attendus], \"#,0\" ) & \" attendus. \"",
+              "    & IF ( ISBLANK ( [Rang taux] ), \"\", FORMAT ( [Tués par million d'habitants], \"0\" ) & \" tués par million d'habitants et par an (France : \" & FORMAT ( [Tués par million France], \"0\" ) & \"), \" & [Rang taux] & \"e taux le plus élevé sur 96.\" ) )"
+            ],
+            "lineageTag": "d1bc39c3-a6d4-45ec-b392-f1d4fe4eb991"
+          },
+          {
+            "name": "Titre où agir",
+            "expression": [
+              "VAR r = [Route principale]",
+              "VAR art = IF ( LEFT ( r, 1 ) = \"A\", \"l'\", \"la \" )",
+              "VAR lieu = IF ( HASONEVALUE ( departements[code_departement] ), \"\", \" (\" & [Département route principale] & \")\" )",
+              "RETURN",
+              "    IF ( ISBLANK ( r ), [Département] & \" : aucune route numérotée ne compte de tué\",",
+              "        [Département] & \" : \" & art & r & lieu & \" est la route la plus meurtrière (\" & FORMAT ( [Tués route principale], \"#,0\" ) & \" tués)\" )"
+            ],
+            "lineageTag": "a5e59e6d-2e81-459e-b12a-1faa459f36f4"
+          },
+          {
+            "name": "Sous-titre où agir",
+            "expression": "\"Les 15 routes et les 10 communes qui comptent le plus de tués (\" & [Période] & \"). Cliquez sur une ligne pour filtrer le reste de la page.\"",
+            "lineageTag": "33d1af17-6f01-49ca-8410-ded85068c094"
+          },
+          {
+            "name": "Titre qui protéger",
+            "expression": "[Département] & \" : \" & FORMAT ( COALESCE ( [Part piétons parmi les tués], 0 ), \"0 %\" ) & \" des tués sont des piétons (France : \" & FORMAT ( [Part piétons parmi les tués France], \"0 %\" ) & \")\"",
+            "lineageTag": "acd582d5-b707-4a05-b34e-222a163322fc"
+          },
+          {
+            "name": "Sous-titre qui protéger",
+            "expression": [
+              "\"Part des tués selon le mode de déplacement et l'âge (\" & [Période] & \"). Cliquez sur un mode de déplacement pour filtrer les autres graphiques.\"",
+              ""
+            ],
+            "lineageTag": "9bc156ea-428d-4114-bc87-43bc5ac66749"
+          },
+          {
+            "name": "Point affiché",
+            "expression": "IF ( ISFILTERED ( departements[nom_departement] ) || LEN ( MAX ( mart_accidents[departement] ) ) = 2, 1, 0 )",
+            "formatString": "0",
+            "lineageTag": "b3fed00c-5e17-4cf0-8696-2a0d3d81b612"
+          },
+          {
+            "name": "Population",
+            "expression": "CALCULATE ( SUM ( departements[population] ), KEEPFILTERS ( departements[population] > 0 ) )",
+            "formatString": "#,0",
+            "lineageTag": "a0bc1173-4d56-4079-98bc-3947f33bb0e0"
+          },
+          {
+            "name": "Nombre d'années",
+            "expression": "DISTINCTCOUNT ( mart_accidents[annee] )",
+            "formatString": "0",
+            "lineageTag": "e2d6fe37-cb89-4d93-942a-1a5a2442ccfa"
+          },
+          {
+            "name": "Tués par million d'habitants",
+            "expression": "DIVIDE ( CALCULATE ( [Tués], KEEPFILTERS ( departements[population] > 0 ) ), [Population] * [Nombre d'années] ) * 1000000",
+            "formatString": "0",
+            "lineageTag": "ee397e5c-b1cf-4f87-b626-9447988b43d3"
+          },
+          {
+            "name": "Tués par million France",
+            "expression": "CALCULATE ( [Tués par million d'habitants], REMOVEFILTERS ( departements ) )",
+            "formatString": "0",
+            "lineageTag": "ce929d1c-368b-4cd8-a090-a26cc56ecd4b"
+          },
+          {
+            "name": "Rang taux",
+            "expression": [
+              "VAR choisi = SELECTEDVALUE ( departements[code_departement] )",
+              "VAR t = ADDCOLUMNS ( FILTER ( ALL ( departements ), departements[zone] = \"Métropole\" ), \"@taux\", CALCULATE ( [Tués par million d'habitants] ) )",
+              "VAR v = MAXX ( FILTER ( t, departements[code_departement] = choisi ), [@taux] )",
+              "RETURN IF ( ISBLANK ( v ), BLANK (), COUNTROWS ( FILTER ( t, [@taux] > v ) ) + 1 )"
+            ],
+            "formatString": "0",
+            "lineageTag": "f7c5616d-cf75-4a0c-912d-dd541edb0371"
+          },
+          {
+            "name": "Avertissement",
+            "expression": "IF ( [Usagers tués] < 20, \"Attention : moins de 20 tués dans cette sélection. Les pourcentages sont fragiles.\", \" \" )",
+            "lineageTag": "6c5b8045-8177-4be3-9332-6e130b908c77"
+          },
+          {
+            "name": "Carte indice",
+            "dataCategory": "ImageUrl",
+            "expression": [
+              "VAR choisi = SELECTEDVALUE ( departements[code_departement] )",
+              "VAR corps =",
+              "    CONCATENATEX (",
+              "        carte_departements,",
+              "        VAR c = carte_departements[Code]",
+              "        VAR i = LOOKUPVALUE ( liste_departements[Indice], liste_departements[Code], c )",
+              "        VAR sg = LOOKUPVALUE ( liste_departements[Signal], liste_departements[Code], c )",
+              "        VAR f = SWITCH ( TRUE (),",
+              "            sg = \"Plus de tués qu'attendu\" && i >= 1.3, \"%23C2410C\",",
+              "            sg = \"Plus de tués qu'attendu\", \"%23F2A65A\",",
+              "            sg = \"Moins de tués qu'attendu\" && i <= 0.75, \"%233E6FB0\",",
+              "            sg = \"Moins de tués qu'attendu\", \"%239DB9DE\",",
+              "            \"%23E3E7ED\" )",
+              "        RETURN \"<path d='\" & carte_departements[Chemin] & \"' fill='\" & f & \"'/>\",",
+              "        \"\"",
+              "    )",
+              "VAR contour =",
+              "    IF ( ISBLANK ( choisi ), \"\",",
+              "        \"<path d='\" & LOOKUPVALUE ( carte_departements[Chemin], carte_departements[Code], choisi )",
+              "            & \"' fill='none' stroke='%2312263A' stroke-width='2.4' stroke-linejoin='round'/>\" )",
+              "RETURN",
+              "    \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 424'>\"",
+              "        & \"<g stroke='white' stroke-width='0.7' stroke-linejoin='round'>\" & corps & \"</g>\" & contour & \"</svg>\""
+            ],
+            "lineageTag": "2f9b289a-2349-4d2b-9018-5f437a2a6f96"
+          },
+          {
+            "name": "Tués (liste)",
+            "expression": "MAX ( liste_departements[Tués] )",
+            "formatString": "#,0",
+            "lineageTag": "ad4ec930-7963-425e-a6ea-56b648f1cb6a"
+          },
+          {
+            "name": "Tués attendus (liste)",
+            "expression": "MAX ( liste_departements[Tués attendus] )",
+            "formatString": "#,0",
+            "lineageTag": "9e455734-3d62-44c1-8ee1-9586c8a2c8f2"
+          },
+          {
+            "name": "Taux (liste)",
+            "expression": [
+              "CALCULATE ( [Tués par million d'habitants], REMOVEFILTERS ( departements ),",
+              "    TREATAS ( VALUES ( liste_departements[Code] ), departements[code_departement] ) )"
+            ],
+            "formatString": "0",
+            "lineageTag": "87ffa3a7-bb8d-4e68-8560-7b91e9bd8b0c"
+          },
+          {
+            "name": "Lecture (liste)",
+            "expression": "MAX ( liste_departements[Signal] )",
+            "lineageTag": "fe2c11b9-d563-4716-93c2-51a4937bbcac"
+          },
+          {
+            "name": "Rang route",
+            "expression": [
+              "VAR v = [Tués]",
+              "VAR t =",
+              "    FILTER (",
+              "        CALCULATETABLE (",
+              "            ADDCOLUMNS ( SUMMARIZE ( mart_accidents, mart_accidents[route], departements[nom_departement] ), \"@t\", [Tués] ),",
+              "            ALLSELECTED ( mart_accidents[route] ),",
+              "            ALLSELECTED ( departements[nom_departement] )",
+              "        ),",
+              "        NOT ISBLANK ( mart_accidents[route] ) && [@t] > 0",
+              "    )",
+              "RETURN",
+              "    IF ( ISBLANK ( SELECTEDVALUE ( mart_accidents[route] ) ) || NOT HASONEVALUE ( departements[nom_departement] ) || ISBLANK ( v ) || v = 0,",
+              "        9999, COUNTROWS ( FILTER ( t, [@t] > v ) ) + 1 )"
+            ],
+            "formatString": "0",
+            "lineageTag": "e2805ffc-349c-4d67-8062-d0c66587553c"
+          },
+          {
+            "name": "Rang commune",
+            "expression": [
+              "VAR v = [Tués]",
+              "VAR t =",
+              "    FILTER (",
+              "        CALCULATETABLE (",
+              "            ADDCOLUMNS ( SUMMARIZE ( mart_accidents, mart_accidents[nom_commune], departements[nom_departement] ), \"@t\", [Tués] ),",
+              "            ALLSELECTED ( mart_accidents[nom_commune] ),",
+              "            ALLSELECTED ( departements[nom_departement] )",
+              "        ),",
+              "        NOT ISBLANK ( mart_accidents[nom_commune] ) && [@t] > 0",
+              "    )",
+              "RETURN",
+              "    IF ( ISBLANK ( SELECTEDVALUE ( mart_accidents[nom_commune] ) ) || NOT HASONEVALUE ( departements[nom_departement] ) || ISBLANK ( v ) || v = 0,",
+              "        9999, COUNTROWS ( FILTER ( t, [@t] > v ) ) + 1 )"
+            ],
+            "formatString": "0",
+            "lineageTag": "d636b35b-fa7e-4b08-bab7-ac3c54dab731"
+          },
+          {
+            "name": "Rang route 5 ans",
+            "expression": "CALCULATE ( [Rang route], REMOVEFILTERS ( mart_accidents[annee] ) )",
+            "formatString": "0",
+            "lineageTag": "b9a21097-e60b-4955-8f85-8f54468e68c8"
+          },
+          {
+            "name": "Fiche active",
+            "expression": "IF ( ISFILTERED ( departements[nom_departement] ), 1, 0 )",
+            "formatString": "0",
+            "lineageTag": "79c83e01-edac-43cb-9fc1-389edfd854d9"
+          },
+          {
+            "name": "Route principale",
+            "expression": [
+              "VAR t = FILTER ( ADDCOLUMNS ( SUMMARIZE ( mart_accidents, mart_accidents[route], departements[nom_departement] ), \"@t\", [Tués] ),",
+              "                 NOT ISBLANK ( mart_accidents[route] ) && [@t] > 0 )",
+              "VAR top1 = TOPN ( 1, t, [@t], DESC, mart_accidents[route], ASC, departements[nom_departement], ASC )",
+              "RETURN MAXX ( top1, mart_accidents[route] )"
+            ],
+            "lineageTag": "a65c1036-3cce-4153-8914-1cb898bfc127"
+          },
+          {
+            "name": "Tués route principale",
+            "expression": [
+              "VAR t = FILTER ( ADDCOLUMNS ( SUMMARIZE ( mart_accidents, mart_accidents[route], departements[nom_departement] ), \"@t\", [Tués] ),",
+              "                 NOT ISBLANK ( mart_accidents[route] ) && [@t] > 0 )",
+              "VAR top1 = TOPN ( 1, t, [@t], DESC, mart_accidents[route], ASC, departements[nom_departement], ASC )",
+              "RETURN MAXX ( top1, [@t] )"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "68d50ba1-02d2-4595-b48d-d4ca0adff83b"
+          },
+          {
+            "name": "Département route principale",
+            "expression": [
+              "VAR t = FILTER ( ADDCOLUMNS ( SUMMARIZE ( mart_accidents, mart_accidents[route], departements[nom_departement] ), \"@t\", [Tués] ),",
+              "                 NOT ISBLANK ( mart_accidents[route] ) && [@t] > 0 )",
+              "VAR top1 = TOPN ( 1, t, [@t], DESC, mart_accidents[route], ASC, departements[nom_departement], ASC )",
+              "RETURN MAXX ( top1, departements[nom_departement] )"
+            ],
+            "lineageTag": "fc6f900d-5948-44dd-bb71-827af6edc838"
+          },
+          {
+            "name": "Date des données",
+            "expression": "\"Données au \" & FORMAT ( CALCULATE ( MAX ( mart_accidents[date_accident] ), REMOVEFILTERS () ), \"dd/mm/yyyy\" )",
+            "lineageTag": "8fe980f4-8991-4dc2-a09a-991be10fb3a1"
+          },
+          {
+            "name": "Titre fiche",
+            "expression": [
+              "IF ( ISFILTERED ( departements[nom_departement] ),",
+              "    \"Fiche \" & [Département] & \" : la mortalité routière en cinq ans\",",
+              "    \"Fiche département : choisissez un département en haut à droite\" )"
+            ],
+            "lineageTag": "841ba95b-ca20-4f35-b85c-9cf63cba50a1"
+          },
+          {
+            "name": "Sous-titre fiche",
+            "expression": "\"Une page de synthèse à emporter en réunion. Période 2021-2025, source ONISR. Pour l'imprimer : Fichier, puis Exporter en PDF.\"",
+            "lineageTag": "47d34ad6-a369-4c71-ae16-517a7b1b1fb7"
+          },
+          {
+            "name": "Texte constat",
+            "expression": [
+              "VAR n = SELECTEDVALUE ( constats[N] )",
+              "VAR i = [Indice]",
+              "VAR r = [Route principale]",
+              "RETURN",
+              "    IF ( NOT ISFILTERED ( departements[nom_departement] ), BLANK (),",
+              "        SWITCH ( n,",
+              "            1, \"Indice \" & FORMAT ( i, \"0.00\" ) & \" : \" & FORMAT ( ABS ( i - 1 ), \"0 %\" )",
+              "                & IF ( i >= 1, \" de tués de plus\", \" de tués de moins\" )",
+              "                & \" que ne le prévoit le profil de ses accidents. Lecture du modèle : \" & LOWER ( [Signal] ) & \".\",",
+              "            2, FORMAT ( [Tués par million d'habitants], \"0\" ) & \" tués par million d'habitants et par an, contre \"",
+              "                & FORMAT ( [Tués par million France], \"0\" ) & \" en France\"",
+              "                & IF ( ISBLANK ( [Rang taux] ), \".\", \" (\" & [Rang taux] & \"e taux le plus élevé sur 96).\" ),",
+              "            3, FORMAT ( COALESCE ( [Part tués en agglomération], 0 ), \"0 %\" ) & \" des tués meurent en agglomération, contre \"",
+              "                & FORMAT ( [Part tués en agglomération France], \"0 %\" ) & \" en France.\",",
+              "            4, FORMAT ( COALESCE ( [Part piétons parmi les tués], 0 ), \"0 %\" ) & \" des tués sont des piétons, contre \"",
+              "                & FORMAT ( [Part piétons parmi les tués France], \"0 %\" ) & \" en France.\",",
+              "            5, IF ( ISBLANK ( r ), \"Aucune route numérotée ne compte de tué.\",",
+              "                \"Route la plus meurtrière : \" & r & \", avec \" & FORMAT ( [Tués route principale], \"0\" ) & \" tués en cinq ans.\" )",
+              "        ) )"
+            ],
+            "lineageTag": "df80ca0d-809c-498a-b7ba-4b1f2b2dbb57"
+          },
+          {
+            "name": "Tués (fiche)",
+            "expression": "IF ( ISFILTERED ( departements[nom_departement] ), [Tués] )",
+            "formatString": "#,0",
+            "lineageTag": "81b3143b-cc3f-4fb8-beb0-2ce7db5c58f3"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Mesures",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText(\"i44FAA==\", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#\"Colonne 1\" = _t]),",
+                "    #\"Type modifié\" = Table.TransformColumnTypes(Source,{{\"Colonne 1\", type text}})",
+                "in",
+                "    #\"Type modifié\""
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "liste_departements",
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "fe4d188ef7a14f779dd1b98410a017c0"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Code",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "isNameInferred": true,
+            "lineageTag": "d33e2699-aeab-498f-a241-8a0f74e9d7d4",
+            "sourceColumn": "[Code]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Département",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "isNameInferred": true,
+            "lineageTag": "5301f51d-97b3-473b-a9f7-f28ae5b6f2f5",
+            "sourceColumn": "[Département]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Zone",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "isNameInferred": true,
+            "lineageTag": "b6a94a89-d982-4b5c-9a6e-7085f49d7c6b",
+            "sourceColumn": "[Zone]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Indice",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "isDataTypeInferred": true,
+            "isNameInferred": true,
+            "lineageTag": "768dde28-56f0-4515-b61f-19399a564c3d",
+            "sourceColumn": "[Indice]",
+            "summarizeBy": "sum",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "IC bas",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "isDataTypeInferred": true,
+            "isNameInferred": true,
+            "lineageTag": "6f0da036-f45f-4804-8d84-5f29dbb804e4",
+            "sourceColumn": "[IC bas]",
+            "summarizeBy": "sum",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "IC haut",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "isDataTypeInferred": true,
+            "isNameInferred": true,
+            "lineageTag": "43b7ca3f-c34f-458b-9caf-7ce7410afc93",
+            "sourceColumn": "[IC haut]",
+            "summarizeBy": "sum",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Tués",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "isDataTypeInferred": true,
+            "isNameInferred": true,
+            "lineageTag": "464823e1-c8fd-48df-88bf-9fd1013ddb24",
+            "sourceColumn": "[Tués]",
+            "summarizeBy": "sum",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Tués attendus",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "isDataTypeInferred": true,
+            "isNameInferred": true,
+            "lineageTag": "1d23395e-ef94-4519-85a4-a40a5415eca7",
+            "sourceColumn": "[Tués attendus]",
+            "summarizeBy": "sum",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Signal",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "isNameInferred": true,
+            "lineageTag": "714ba23e-0a4e-4a7a-ae54-6645f47d85fa",
+            "sourceColumn": "[Signal]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "lineageTag": "fb29cabf-cbe9-4404-b7bd-e1ff2839feb9",
+        "partitions": [
+          {
+            "name": "liste_departements",
+            "mode": "import",
+            "source": {
+              "expression": "SELECTCOLUMNS ( indice_departements, \"Code\", indice_departements[code_departement], \"Département\", indice_departements[nom_departement], \"Zone\", indice_departements[zone], \"Indice\", indice_departements[indice], \"IC bas\", indice_departements[indice_ic_bas], \"IC haut\", indice_departements[indice_ic_haut], \"Tués\", indice_departements[tues], \"Tués attendus\", indice_departements[tues_attendus], \"Signal\", indice_departements[signal] )",
+              "type": "calculated"
+            }
+          }
+        ]
+      },
+      {
+        "name": "carte_departements",
+        "columns": [
+          {
+            "name": "Code",
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "de74404e-d77c-4950-bb55-60f2c45ec138",
+            "sourceColumn": "[Code]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Chemin",
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "8a6e351f-69ce-4374-8ef1-7c00adc757d9",
+            "sourceColumn": "[Chemin]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "lineageTag": "d3c0a5e1-3c51-44ae-bb0e-516319f242f1",
+        "partitions": [
+          {
+            "name": "carte_departements",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "DATATABLE ( \"Code\", STRING, \"Chemin\", STRING, {",
+                "{\"01\", \"M294 224l6-24 3 1 5-1 7 8 1 2 5-3 2 4 5-1 5-6 3 2-1 5-5 1 0 4-4 2-1 15-5 5-8-11-4 5-3-2-6 0-1-4z\"},",
+                "{\"02\", \"M274 69l-1 9-5-2 0 2-6 2 0 4 3 3-4 0-1 5 3 1-6 7-6-4-3-3 0-4-3-1 2-1-1-2-4 0 0-1 2 0-2-4 3-2 1-3 2 0-2-2 1-4-3-11 4-8 9 0 2-2 2 1 3-1 5 2 3-1 1 2 6 1-1 8 1 1-6 6z\"},",
+                "{\"03\", \"M242 187l7 6 2-2 2 1 3-1 0 3 5-4 4 9 7 3 0 6-7 4 2 10-3 1-1 2-3-4-3 0-2-2-7 0-3-2-2 0-3-3 1-3-1 0-3 2-2-1-3 5-2-1-3-6-5-3 0-5 2-2 7-2-1-4 4-4 2 1z\"},",
+                "{\"04\", \"M322 299l6 0-2-4 1 0 2 2-1-3 5-7 5 4 0-3 3 0 1-3 3 3 5 0 1-4 8-5 0 4-3 2 3 4-8 11 2 6 6 6-3-1-4 2 0 3-8 0-2 3-5-3-5 6-3-4-5 1-3-4-3 0 2-4-3-2 1-5-2 1 0-3 3-3 3 2z\"},",
+                "{\"05\", \"M339 259l5 3 2-2 3-1 2 5 2 0 0 5 8 2 2 7-3 0-6 4-4 6-5 0-3-3-1 3-3 0 0 3-5-4-5 7 1 3-2-2-1 0 2 4-6 0-2-6-4 0-2-4 2 0 0-3 3 1 2-1-2-2 2-4 4-1 1-3 5-2 0-2 4-2 7 1-1-6-4-1z\"},",
+                "{\"06\", \"M357 292l4 5 8 4 4 1 8-2 1 4-7 9 1 3-11 6-1 4-4 1-1 3-2-1 1-4-3-2-2-4-3-1 0-2 2 0 0-3 4-2 3 1-6-6-2-6 1-3z\"},",
+                "{\"07\", \"M286 254l4 0 0-3 5-2 3 18-3 7 0 6-2 4-2 12-4-3-3 2 0-2-4 3-4-3-3 0 1-3-5-9-1-5 5-6 4 0 2-4 2 0 0-2 2-1 0-5 2 1z\"},",
+                "{\"08\", \"M279 52l8 1 5-2 3-6 3-1-3 8 3 2-1 5 5 0 5 5 3 0 1 1 0 2 2 0-4 3-4-2-2 13-3 2-1-1-8 1-2-2-4 0-5-4-6-1 0-7-1-2 6-6-1-1z\"},",
+                "{\"09\", \"M204 338l1 4 7 3 1 7-2 1 2 1 0 2-3 0 1 5 5 0 2 4-5 0-1 2-5 1-7-3-3 2-3-5-5 1-2-3-7-2-1-4 5-4 0-4 2-2 3 0 1 2 2-1-2-2 5-2-3-3 1-1 4 4 2 0-1-3z\"},",
+                "{\"10\", \"M255 119l0-5 2-1 1-3 1 0 3 3 5 1 8-8 6 0 0 4 3 2 8 1-1 4 6 5 0 8-1 2-2-1-1 4-4 0 0 2-8 1-1 1-2-2-3 2-6 0-4-10-3 1-2-2 1-3z\"},",
+                "{\"11\", \"M204 338l5-7 1 2 4-2 6 3 1-3 10 2-2 3 2 1 3-1 1 3 4-5 0 2 4 0 0 2 7 3-5 8-1 8-5-3-4 3-12 0 1 5-6 3-2-4-5 0-1-5 3 0 0-2-2-1 2-1-1-7-7-3z\"},",
+                "{\"12\", \"M209 287l13-8 6 1 3-9 4-4 1 4 3-1 2 8 6 10-1 8 3 2 0 1 4 0-2 4 5 4-3 4-2 1-1 3-5 0 0 6-4-1-1-1-3-1-4 0-3-4-3-9-5-4-3 0 1 0-2-2-5 2-3-2 2-3-3-1 2-3z\"},",
+                "{\"13\", \"M294 311l7 2 6 6 4 0 6 3 8-2 0 2-3 1-1 2 2 2-1 3 3 2-3 1 0 3 2 3-3 4-9-2-1-6-8 1-3-4-3 4-8-1 0-3-2-1-8-1 0-1 6-4 2-5 4 1 0-8z\"},",
+                "{\"14\", \"M121 78l6-2 21 5 15-6 1 6 2 0-2 2 3 4-2 4 3 2-1 2-8 2-1-2-8 5-5-1-1 2-2-2-6 2-2-1-4 4-7-1-3-3 9-8-2-6 1-1-5-2-2-2z\"},",
+                "{\"15\", \"M228 244l5 2 1 2 5 0 4 4 3-3 0 3 3 1 4 7-1 3 1 3-5 4-2-1-4 11-3-10-3 1-1-4-4 4-3 9-10 0 0-7-3-7 2-1-1-3 2-1 1-5 5-5 0-4 5 1z\"},",
+                "{\"16\", \"M151 223l6-5 10 2 2-4 3 2 6-2 0 4 4 1 0 3-3 1-2 6-2-1-6 8 0 3-6 4-1 7-4 4-2-1-2 1-1-2-2 0 0-2-5 0 1-3-2 0 2-2 0-5-5-4 1-2-1-3-1 0 2-2 7-1z\"},",
+                "{\"17\", \"M111 213l1-1 5 3-8-2-1-1 2-1zM121 209l5-3 1 2 4-1 5 9 14 4 2 4-2 1 0 5-7 1-2 2 1 0 1 3-1 2 5 4 0 5-2 2 2 0-1 3 4-1 5 4-2 5-3 1-7-3-1-5-4-1 0-2-5 1-4-8-11-9 0-3 3-1-1-2 2-1 0-5 1-1-2-5-3-1 4-4zM118 230l-5-6 0-4 5 3 1 4z\"},",
+                "{\"18\", \"M220 152l4 2 2-1 7 5 2-1 4 0 2 3-2 5 3 3 3 13-1 7-2-1-6 4-2-1-4 4 1 4-7 2-2 4-4-1 1-2-1-3 1-4-4-4 2-2-2-2 3-3-3-1 1-3-2-2 1-3-8-1 5-6 5 0-1-5 3-2 1 1 1-3-4-4z\"},",
+                "{\"19\", \"M210 236l4-4 7 4 7-3 1 3-2 3 1 2 1 7-5-1 0 4-5 5-1 5-2 1 1 3-6 1-4 2-5-5-5 1-1-5-5-1 1-1-1-1 1-2-1-3 2-3-2-2 7-6 3 1 6-6z\"},",
+                "{\"21\", \"M280 143l1-5 8-1 0-2 6 1 0 2 3 1-1 1 2 0 2 4-2 2 1 3 3 0 2 2 2-1 2 4 5-2 2 1 0 3-3 3 3 3 0 3 1 1-4 9-3 2 1 2-6 2-6-1-7 3-3-5-7-2-4-4 1-2-2-2-1 1-2-7 6-15 2 0 0-4z\"},",
+                "{\"22\", \"M47 108l2 0 0-6 2-1 2 1 10-3 12 16 7-7 4-1-1 3 3-1 1 2 3-1 2 3 4 0 0 8-3 3-5 2-3 4-7-1-1 4-2 2-1-4-3 0-8-4-5 3-6 0-5-2 2-4-1-4-2 0 1-3-1-2 2-2z\"},",
+                "{\"23\", \"M207 202l15 2 1 4 4 2 4 10 0 3-6 6 3 4-7 3-7-4-4 3 0-5-4-2-4 0 0-3-3 0 2-2-1-4-5-6 2-4-1-2 3-3 4 1 1-1 1 1z\"},",
+                "{\"24\", \"M173 234l4 2-1 2 2 2 2-2 5 0 1 4 3 0-1 2 5 4-2 3 1 3-1 2 1 1 0 2 4 0 1 11-11 13-2-3-5 2-1-5-13 2-2-9-3 2-6-1 3-9-1-2-3 0 1-3 2-2 2 1 4-4 1-6 6-5 0-3z\"},",
+                "{\"25\", \"M355 155l4 2-2 7 5 0-3 3 0 2-7 8-8 5 1 6-10 9 0 1-2-2 1-2-1-2 4-3-6-5-1-4-4-3-2 1 2-5-4-5 11-4 6-3 2-4 6 1 1-2z\"},",
+                "{\"26\", \"M296 252l5-2 3 3 2-1 1 5-1 4 7 2 3-2-1 12 11 4-1 2-4 1-2 4 2 2-2 1-3-1 0 3-2 0 0 3 6 1 2 3 0 5-3-2-1 3-3 0-3-4-6-1 1-3-10 4-1-4-5-1 2-9 2-4 0-6 3-7z\"},",
+                "{\"27\", \"M163 75l6-2 5 3 4 0 3 1 1 2-2 0 4 4 5-4 3 0 2-5 4 0 7 2 2 6-2 0-3 8-5 1 2 5-5 4 1 2-3 2-5-2 0 2-10 4 0-5-5-2-1-3-5-1 2-4-3-2 2-4-3-4 2-2-2 0z\"},",
+                "{\"28\", \"M178 107l2-1 7-2 0-2 6 2 4-5 0-3 3 1 2 7 0 4 5 4 0 4 4 1 2 2 0 5-3 8-7 1-4 2 0 2-2-1 0 1-4 1-3 0-3-5-3 0 1-2-6 1 2-2-3-2-1-6 5-3 1-5-4-3z\"},",
+                "{\"29\", \"M47 106l3 7-2 7 2 0 1 4-1 3-6 4 3 6 5 1 2-1 0 5-2 2-1-1-1 3-9-1-4-5 0 2-6-1 0 4-5 0-2-7-8-3-1-1 13-2 0-4-5-2-3 3 0-3-1-1 1-3 1 2 9 0-4-3-3 1 1-3-10 3 0-9 7-4 5-2 4 1 7-3 1 3 3 1 1-3z\"},",
+                "{\"2A\", \"M407 377l8 2 2 3 4 2 3 8 2 0 0 8 5-1 0 9-3 2 2 0-4 7 0 3-4-1 0-2-6-3-3-4 4-4-7-2 4-6-1-2-5 1 0-2 4-4-5-5 0-3 3-2-2-3-1 1z\"},",
+                "{\"2B\", \"M431 399l-5 1 0-8-2 0-3-8-4-2-2-3-8-2 2-2 2-6 9-3 3-4 3-1 2 3 2-3-1-4 1-7 3 1 1 8-1 5 2 5 1 12 0 8-4 6z\"},",
+                "{\"30\", \"M254 300l5 3 2-1 2-2 5 2 3-2 0-3-2-6 3-3 2 2 0 4 2-1 4 3 4-3 0 2 2-2 5 2 2 4 0 4 4 5-6 5 0 8-4-1-2 5-6 4 0 1-3-1-1-3 3-4-2-3-5-3-1-4-4 1 0-4-5 2-1 3-2-2-3 1 0-2-2 0 3-4-5-4z\"},",
+                "{\"31\", \"M182 316l6-1 2 2 4-2-1-1 2-2 5-1 5 9-2 0 2 2-1 1 7 6 2 1 1-2 0 3-4 2-1-2-5 7-6 0 0 3-5-4 0 2 2 1-5 3 2 2 0 1-4-2-2 0-2 2 0 4-5 4 1 4-5-2-2 3 1 4-4 0-2-1 0-7 3 1 2-4-1-3-2 1 1-3-4-2 10-13 4 1 2 2 3-8 4-1z\"},",
+                "{\"32\", \"M157 308l9-1 5-3 3 2 5-1 1 1-3 5 3 0 1 5 9 9-4 2-2 7-7-2-4 5-7-1-3-2-3 0-2-6-3-1-1-3-7 1-1-2 3-4-2-7 6-4 3 4z\"},",
+                "{\"33\", \"M133 251l5-1 0 2 3 0 2 5 4 3 9 0 1 2-3 9 6 1 1-2 3 1-2 1 1 3-6 2 3 2-6 7 1 6-3 1 1 3-3 2-2-2-2 3-3-1 0-3-9-7-4 1-5 0 0-4-3 0-5 2 2-8 5 1-4-6-3 6 3-36 2-3 9 9 5 14z\"},",
+                "{\"34\", \"M251 312l4-1 0 2 3-1 2 2 1-3 5-2 0 4 4-1 1 4 5 3 1 5-15 9-4 6-4-1-4 3-7-3 0-2-4 0 0-2-3 5-2-3-3 1-2-1 1-4 3-2-2-4 1-4 4 2 6-4 3 1 0-6 4 0z\"},",
+                "{\"35\", \"M94 113l-3-4 2 0 2 3zM97 113l-2-5 4-2 1 1 0 3 8-1 4 7 5-3 6 1 1 8-2 3 2 11-4 2-2 8-7-3-5 6-10 1-3 2-1-4 2-1-2-1 2-3-1 0 0-3-2-3-4 0 1-3 2-1-2 0-1-3 3-4 5-2 3-3z\"},",
+                "{\"36\", \"M193 171l8-4 4 0 4 3-2 4 8 0-1 3 2 2-1 3 3 1-3 3 2 2-2 2 4 4-1 10-11-2-2 3-1-1-4 1-1-1-3 3-2-2-4 1-2-6-7-4 1-4-2-2 4-1 1-9 2-2 4 0 4-4z\"},",
+                "{\"37\", \"M172 149l8 1 0 3 1-1 3 2 1-1 3 7-1 6 3 0 5 8-4 4-5 0-2 11-1 1-4-1-4-9-4-1 1 2-8 1-1-5-3 0 0-3-3 0-1-2 1-5 3-4 1-10 5 2-1-3 3 0z\"},",
+                "{\"38\", \"M312 227l11 19 5 2 1-4 1 0 6 4-1 10 4 1-2 5 4 1 1 2-1 4-1-1-8 2-8 6-9-5 1-12-3 2-7-2 1-4-1-5-2 1-3-3-5 2-2-5 4-5-1-3 6-1 3-4-3-3 2-1 3 2z\"},",
+                "{\"39\", \"M317 166l2 2 3-1 4 5-2 6 2-1 4 3 1 4 6 5-4 3 1 2-1 2 3 2-2 5-7 8-4 0-2-4-5 3-1-2-5-4 1-2 3 0-2-3 3-5-4-7 4-1-4-2-2-4 1-3 5-4z\"},",
+                "{\"40\", \"M147 325l-6 2 0-2-4 2-5-2-12 4 0-2-6 2-5-1 3-6 5-35 5-2 3 0 0 4 5 0 4-1 9 7 0 3 3 1 2-3 1 0 2 5 7 1-2 10-3-4-6 4 2 7-3 4z\"},",
+                "{\"41\", \"M179 132l6-1-1 1 3 1 3 5 5 0 2-2 3 1 0 9 5 2 1 3 14-1 0 2-3 2 4 4-1 3-1-1-3 2 1 5-5 0-2 3-5-3-4 0-8 4-3-5-3 0 1-6-3-7-1 1-3-2-1 1 0-3-9-2 8-9-1-4z\"},",
+                "{\"42\", \"M269 210l0 3 3 1 6-1 3 2 3-3 1 1-1 3-2 0-2 4 1 2-1 0 4 6-1 8 5 4 4 0 0 4 3 1-1 4-4 2 0 3-7-1-1-4-3-1-6 3-1-2-3 0 3-6-9-12 2-4-1-4 3-1-2-10z\"},",
+                "{\"43\", \"M263 248l9 1 1 2 4-3 5 1 1 4 2 0 2 2-2 4-2-1 0 5-2 0 0 3-2 0-2 4-4 0-5 6-7-6-1 2-3 1-2-7-3-3 1-3-2-4-2-3-3-1 0-3 6-2 6-1 3 4z\"},",
+                "{\"44\", \"M82 160l4-1 2-2 3 1 2-7 13-2 5-6 7 3 3 6 4 2-1 3 2 1 0 5-11 2 5 4 0 2-2 4 3 2-4-2-1 2-2 1 0 3-3 1-1-5-1 1 1 6-1 1-5-1-10-9-5-2 2-1-1-5-3 2-7-2-1-4z\"},",
+                "{\"45\", \"M241 129l3 1 3 7-4 4 0 4-4 1 3 9-3 0-1 3-2-1-3 1-2-3-11-3-1-2-10 0-2 1-2-3-5-2 0-3 1-2-2-6 10-2 4-9 6-3 6 1 4 6-1 3z\"},",
+                "{\"46\", \"M196 264l6-1 5 5 4-2 4 0 4 15-10 6 1 6-7 3-2-2-1 4-2-3-4 4-2-2 1-2-2 1-4-2-1-2 2-1-2 0-3-7 10-8 0-3 4-3z\"},",
+                "{\"47\", \"M163 275l2 4 2 1 6-3 1 1 5 0 0 4 5-2 2 2-3 2 3 7-5 0-1 3 2 2-2 3 1 2-3 0-4 5-3-2-5 3-9 1 1-6-7-1-1-3 3-2-1-4 3 0-1-6 6-7-3-2z\"},",
+                "{\"48\", \"M253 266l4 7 3-1 1-2 7 6 4 12-3 3 2 6 0 3-3 2-5-2-2 2-5 0-3-3-4 0 0-1-3-2 1-8-5-8 4-11 2 1z\"},",
+                "{\"49\", \"M121 152l-3-8 8 2 0-1 9 3 4-3 6 3 3 0 1 3 1 1 2-1 6 3 3-1-1 10-3 4-1 5-5 5-2-3-9 1-4 4-8 1-7-2 0-2-3-1 2-4 0-2-5-3 5-3 6 0 0-3-2-3 1-3z\"},",
+                "{\"50\", \"M121 78l0 3 2 2 5 2-1 1 2 6-9 9 3 2 3-1 4 2 3 3-1 3-3 5-4 0-6-2-7 3-4-7 5-1-5-3-1-5 2-4-2-6 1-7-2 1-5-7-2-7 1-3-3-2 0-3 9 4 6-3 5 1 1 3-2 3z\"},",
+                "{\"51\", \"M274 76l6 1 5 4 4 0 2 2 8-1 2 1 0 9 2 0 0 3-4 3-1 4 4 4-7 1 2 2-2 2 1 3-12-2-3-2 0-4-6 0-8 8-5-1-6-5 1-3-2-2 8-10-3-1 2-2-1-2 4-1-3-3 0-4 6-2 0-2 5 2z\"},",
+                "{\"52\", \"M292 113l4 1-1-3 2-2-2-2 6 0 1 3 1-1 13 9-2 4 2-1 5 4 2 3-3 5 5 2 0 3 2 0 1 2-6 4 0 6-8 0-2 4-3 0-2-4-2 1-2-2-3 0-1-3 2-2-2-4-2 0 1-1-3-1 0-2-2-1 1-4 3 1 0-7 0-3-6-5z\"},",
+                "{\"53\", \"M123 114l6 1 3 2 3-2 0 2 4-2 7-1 2-2 2 2 0 3 3 0 0 3-3 2 0 5-3 2 1 5-4 2 2 2-3 1 0 3-2 1 2 2 0 1-4-1 0 2-6 0-7-2 0 1-8-2 2-6 4-2-2-11 2-3z\"},",
+                "{\"54\", \"M316 72l5-2 5 0 3 3 0 3 3 7-1 6-2 0 3 5 7 2 2 1-1 3 2 3 6 1 9 6 2-1 5 5-9 5-3 0-2-3-2 2-8 0-5 1 0 2-5 0-1-2-2-1 1-3-3 1-2-4 1-2-1-6 2-4-1-3 3-2-2-1 2-2-1-3-2-1-1-5 1-3-4-5-5 1 2-1z\"},",
+                "{\"55\", \"M300 83l3-2-1-2 3-2-1-5 1-4 4 2 4-3 4 8-2 1 5-1 2 1 2 4-1 3 1 5 2 1 1 3-2 2 2 1-3 2 1 1-2 6 1 6-1 1 2 2-2 3-8 2-12-9-1 1 0-6-4-2 1-4 4-3 0-3-2 0 1-1z\"},",
+                "{\"56\", \"M58 163l6 3 0 1-5-1zM51 143l1 1 2-2 0-4-7-1-3-6 2-1 6-2 6 2 7-3 8 4 3 0 1 4 2-2 1-4 3 0 1 2 3-1 1 3 2 0-3 4 4 0 2 3 0 3 1 0-2 3 2 1-2 1 1 8-12 4 0-2 1 0-2-2-4 0-1 2-3 0-3-3 4 1 1-2-1-2-4 2-7 1 0 4 0-5-2-2 2-4-1 0-1 3-4-3-3 1-2-2z\"},",
+                "{\"57\", \"M328 72l2 0 1 2 8-2 6 2 3 3 0 2 5 7 3 1 0-3 6 1 0 4 2-2 5 1 2-2 4 0 1 3 3 2-3 5-2-1-4 1-6-3 0-3-5 7 4 2 0 3 2-2 4 2-1 5 2 1-3 5-4 0-4-4-2 1-9-6-5-1-3-3 1-3-9-3-3-5 2 0 1-6z\"},",
+                "{\"58\", \"M241 160l-2-5 7-1 2 3 5 2 4-1 0-3 3 4 5 3 2 1 1-3 0 3 3 0 1 3 4-1 0 4 1-1 2 2-1 2-4 2 0 4-2 2 1 0 2 5-1 3-8 4-2-2-4 0-1 3-3 1 0-3-3 1-2-1-2 2-5-4 1-11-3-10-3-3z\"},",
+                "{\"59\", \"M215 8l14-4 3 6-1 1 1 5 2 0 3 4 3 1 3-3 4-1 3 4 1 7 3 2 3-2 0 1 4 0 3 9 1-2 5 1 3-2 3 4 2 0-2 6 2 0 1 2-3 3 1 1-2 1-3-2 0-1-3 1-5-2-3 1-2-1-2 2-11-1-1-4 3-4-5-2 2-2-3-3 3-2-3-3-5-1 0-2 2-2-2-2-2 2-10-2-2-3 2-1-4-1z\"},",
+                "{\"60\", \"M207 61l3 2 13 1 9 3 0 2 2-2 3 0 0-2 3-2 6 0 0 8 2 4-2 0-1 3-3 2 2 4-2 0 0 1 4 0 1 2-3 3-7 0-2 1-3-2-1 1-3-1-6-4-1 2-6-3-5 2-4 0-1-4 2 0-2-6 2-4-2 0 1-8-2 0z\"},",
+                "{\"61\", \"M130 104l4-4 2 1 6-2 2 2 1-2 5 1 8-5 1 2 6-2 2 3 4 0 1 3 5 2 0 4 6 7-1 5-5 3 2 5-2 1-3-3-4 0-1-2-3 0 0-5-3-2-4 0-3 4-3 0 0-3-3 0 0-3-3-2-1 2-7 1-4 2 0-2-3 2-3-2 3-3 1-5z\"},",
+                "{\"62\", \"M215 8l6 9 4 1-2 1 2 3 10 2 2-2 2 2-2 2 0 2 5 1 3 3-3 2 3 3-2 2 5 2-3 8-5 0-1-2-3 2 0-3-2 1-4-2-4 2-2-1 4-4-1-1-11 1-5-6-4-1-3 1-4-2 2-6-2-7 1-8 6-3z\"},",
+                "{\"63\", \"M230 216l2 1 3-5 2 1 3-2 1 0-1 3 3 3 2 0 3 2 7 0 2 2 3 0 5 6-2 4 9 12-3 6-6-1-2 2-3-4-6 1-9 5-4-4-5 0-1-2-5-2-1-5 2-5-4-5 6-6z\"},",
+                "{\"64\", \"M141 327l11-2 1 3-1 4 3 0 0 3-2 2-1 6-1-1-3 6-2 2-1 7-2 2-4-1-1 1-5-4-1-3-6 0-9-4-1-1 1-2-2 1-1 3-2-1-1-2 3-7-4-1-3 1 0-2-4 1-1-3 9-8 3 2 6-2 0 2 12-4 5 2 4-2z\"},",
+                "{\"65\", \"M152 325l2-1 1 3 3 1 2 6 3 0 1 1 9 2-6 8 4 2-1 3 2-1 1 3-2 4-3-1 0 8-3-1-2 2-3-3-7 2-3-4-5-2 1-7 2-2 3-6 1 1 1-6 2-2 0-3-3 0 1-4z\"},",
+                "{\"66\", \"M218 365l6-3-1-5 12 0 4-3 5 3 0 12 3 2 1 3-3 1-4-3-8 4 0 2-4 1-8-5-8 3-2-3-6-2 1-3 6-2 1-2z\"},",
+                "{\"67\", \"M379 91l9 0 9 4-4 6-8 8-2 13-5 9-9-8-6-2 1-7-2 0 4 0 2-3 2-3-2-1 2-4-4-3-3 2 0-3-4-2 5-7 0 3 6 3 4-1 2 1z\"},",
+                "{\"68\", \"M366 123l9 4 0 2 3 2 1 6-3 12 2 5-3 4-2 0 0 2-5 1-7-9 1-4-6-4 2-1 1-7z\"},",
+                "{\"69\", \"M285 215l-1-6 6 1 2-1 2 5 2 1-2 9 4 2 1 4 6 0-1 2 2 2-3 4-6 1 1 3-3 3-3-1 0-4-4 0-5-4 1-8-4-6 1 0-1-2 2-4z\"},",
+                "{\"70\", \"M322 144l7-7 1 2 5-4 1 3 6 0 3 3 4-2 6 5-2 3 2 8-7 1-1 2-6-1-2 4-7 4-13 3-3-3 0-3-3-3 3-3 0-3-3 0 1-3 8 0z\"},",
+                "{\"71\", \"M274 174l4-2 4 4 2-1 1 2 4 1 3 5 7-3 10 0 2 4 4 1-4 2 4 7-3 5 2 3-3 1-4-3-4 1-3-1-5 14-4-5-1 1-6-1 0 3-3 3-3-2-5 2-4-2 1-4 2-1 0-6-7-3-4-9 3 0 3 2 7-4 1-3-2-5-1 0 2-2z\"},",
+                "{\"72\", \"M150 122l6-2 3-4 4 0 3 2 0 5 3 0 1 2 4 0 2 3 5 2-3 3 1 6-2 2 0 2-6 5 1 2-7 2 1 3-4-2-6 0-4-2-3 0 0-3-6-1-2-4 2-1 0-3 3-1-2-2 4-2-1-5 3-2z\"},",
+                "{\"73\", \"M355 231l1 4 5 2 0 6 5 4-2 4 1 3-5 2-3 3-3-1-8 2-1 2-10-4 0-6 2-2-2-4-5-2-1 0-1 4-5-2-3-7 5-6 1-9 3 6 1 0 2 3 3-1 3 3 3 0 5-9 6 7z\"},",
+                "{\"74\", \"M355 231l-3 2-6-7-5 9-4 0-2-3-3 1-5-4-1-11 3-2 6 0 4-3 1-2-2-1 2-4 3 1 3-3 8 1 0 3 3 2-2 6 3 1-1 3 2 0 3 5-3 3-4 1z\"},",
+                "{\"75\", \"M226 100l1 0 0 1-2 0-2 0-3-1 0-1 3-1 2 0z\"},",
+                "{\"76\", \"M195 48l2 0 7 6 3 7-3 3 2 0-1 8 2 0-2 4-10-2-3 5-3 0-5 4-4-4 2 0-1-2-3-1-4 0-5-3-5 2-7-2 0-3 3-7 11-6 16-4z\"},",
+                "{\"77\", \"M228 114l3-11-2-11 2-2 1-1 3 2 2-1 5 0 3-2 3 1 0 4 3 3 6 4-3 4 3 1-1 3 3 2-4 4 0 5-11 2 0 4-3 4-13 2 1-3-4-6 4-4z\"},",
+                "{\"78\", \"M219 97l-1 3 2 3-5 4 0 3-1 2-3 0 1 1-2 4-5-7-3-2 0-4-5-13 5-1 3 1 3-1 1 3 8 0z\"},",
+                "{\"79\", \"M128 180l8-1 4-4 9-1 0 2 2 0 4 9-2 1 1 3 1 1-3 5 3 0-2 7 2 6 5 0-2 6 3 1-1 3-2-1-5 2-2 4-5-5-10-2-4-5 0-2 7-4-4-1 1-9-3-6 0-2-3-3z\"},",
+                "{\"80\", \"M195 48l4-6 5 1-4-4 1-4 10 1 5 6 11-1 1 1-4 4 2 1 1-2 7 2 1-2 1 2 0 2 3-2 0 2 6-1 3 2-4 8 2 5-6 0-3 2 0 2-3 0-2 2 0-2-9-3-14-1-5-9-7-6z\"},",
+                "{\"81\", \"M211 300l7-1 2 2-1 0 3 0 5 4 3 9 3 4 7 1 0 3-4 2-4-2-1 4 2 4-2 2-6 0-4-1-1 3-2-2-1 1-3-2 0-3-1 2-2-1-7-6 1-1-2-2 2 0-4-5-1-5 4-4-1-4 4 1z\"},",
+                "{\"82\", \"M181 291l7 0-2 1 1 2 4 2 2-1-1 2 2 2 4-4 2 3 1-4 2 2 7-3-1 2 3 1-2 3 3 2-2-1-4 3-4-1 2 3-5 5 1 1-6 1-2 2 1 1-2 2-4-2-6 1-1-4-4-2 3-4-3 0-1-2 2-3 3 0-1-2 2-3-2-2z\"},",
+                "{\"83\", \"M325 322l0-4 2 1 2-1 3 4 5-6 5 3 1-3 6 0 1 2 3 1 2 4 3 2 0 6-4 1-6 6 4 1-3 4-1-1-5 2-1 2-5-1-1 4-1-2-6-2-3 3 0-2-5-3 3-4-2-3 0-3 3-1-3-2 1-3-2-2 1-2z\"},",
+                "{\"84\", \"M299 292l2-3 2 3-2 3-3-1zM293 299l-2-6 5 1 1 4 10-4-1 3 7 2 0 2 5 3-1 6 3 1-2 4 3 0 3 4-7 3-6-3-4 0-6-6-7-2 3-4-4-4z\"},",
+                "{\"85\", \"M121 178l6 1 6 8 0 2 3 6-1 9 4 1-4 3-5-1-3 1-1-2-7 2 0 2-5-3-3 0-1-2-9-4-1-5-9-9 0-3 5-6 8 6 5 1 1-1-1-6 1-1 1 5 3-1 0-3 2-1 1-2z\"},",
+                "{\"86\", \"M151 176l4-5 2 3 3 0 0 3 3 0 1 5 8-1-1-2 4 1 0 3 7 9-1 4 6 3 3 4-3 4-2-1-2 4-2 0-3 2 1 4-4 0-3 2-3-2-2 1 1 2-1 1-7-2 1-3-3-1 2-6-5 0-2-6 2-7-3 0 3-5-1-1-1-3 2-1z\"},",
+                "{\"87\", \"M178 220l0-7 3-3 2 0 2-4 9-1 3 4-2 4 5 6 1 4-2 2 3 0 0 3 4 0 4 2 0 6-3-1-6 6-3-1-7 6-3-2 1-2-3 0-1-4-5 0-2 2-2-2 1-2-4-2 2-4 2 1 2-6 3-1 0-3z\"},",
+                "{\"88\", \"M316 118l11-4 1 2-1 2 2 1 1 2 5 0 0-2 5-1 8 0 2-2 2 3 3 0 9-5-1 7 3 2-7 13-1 7-3 1-6-5-4 2-3-3-6 0-1-3-5 4-1-2-1 2-3-1 0-3-5-2 3-6-6-5-3 0z\"},",
+                "{\"89\", \"M241 129l3-4 0-4 10-2 7 6-1 3 2 2 3-1 4 10 6 0 3-2 3 2-1 4 2 0 0 4-2 0-4 10-2 5 1 2-3 2-1-3-3 0 0-3-1 3-2-1-5-3-2-4-1 3-4 1-5-2-2-3-4 0-3-8 4-1 0-4 4-4-3-7z\"},",
+                "{\"90\", \"M355 144l7 4-1 4 4 4-1 2-4 0 1 2-2 0 0-3-4-1-1-4-1-5z\"},",
+                "{\"91\", \"M220 103l4 2 4 0 3 2-3 7 1 4-5 5-5-2-1 2-5 1-2-12 3 0 1-5z\"},",
+                "{\"92\", \"M222 95l1 1 0 2-3 1 0 1 3 1-1 3 1 0 0 1-2-1-1-1-1-1-1-1 0-1 0-2z\"},",
+                "{\"93\", \"M230 93l0 1 0 1 1 0 0 3-1 1 1 3-2-2-2-1-1 1-1-2-2 0 0-2-1-1 1 0 2 0 2 0z\"},",
+                "{\"94\", \"M223 101l2 0 2 0 0-1-1 0 1-1 2 1 2 2 0 1-1 4-1-1-1-1-1 0-3 0-2-1z\"},",
+                "{\"95\", \"M231 90l-4 5-5 0-3 2-2-4-8 0-1-3-3 1-3-1 3-7 1 3 4 0 5-2 6 3 1-2z\"}",
+                "} )"
+              ],
+              "type": "calculated"
+            }
+          }
+        ]
+      },
+      {
+        "name": "constats",
+        "columns": [
+          {
+            "name": "N",
+            "dataType": "int64",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "789439c3-fb01-437c-91f9-1d26eb10cbeb",
+            "sourceColumn": "[N]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "lineageTag": "3bd8dc7e-2832-4b23-8f91-c285b3d14e65",
+        "partitions": [
+          {
+            "name": "constats",
+            "mode": "import",
+            "source": {
+              "expression": "DATATABLE ( \"N\", INTEGER, { {1}, {2}, {3}, {4}, {5} } )",
+              "type": "calculated"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -24,7 +24,7 @@ data.gouv.fr (CSV)  →  Python  →  BigQuery (raw)  →  dbt (nettoyage, tests
    - `intermediate` : un seul lieu par accident ;
    - `marts` : les tables d'analyse, avec les codes traduits en libellés lisibles (référence `seeds/libelles_codes.csv`, tirée de la documentation de l'ONISR). `mart_usagers` compte une ligne par usager (variable cible : `est_tue`) ; `mart_accidents` une ligne par accident (`est_mortel`, nombre de tués et de blessés).
 3. **Analyse** (`analyse/`) : régression logistique sur le fait d'être tué, dans le notebook [`regression_mortalite.ipynb`](analyse/regression_mortalite.ipynb). Le code réutilisable (lecture BigQuery, préparation, modèle, graphiques) est dans `analyse/modele.py`.
-4. **Visualisation** (Power BI, à venir).
+4. **Visualisation** (`powerbi/`) : tableau de bord Power BI pour un conseil départemental, enregistré au format projet (`.pbip`) pour que chaque page et chaque mesure DAX soient lisibles dans Git. Voir la partie « Tableau de bord » plus bas.
 
 ## Principaux résultats (2021-2025)
 
@@ -38,6 +38,26 @@ Régression logistique sur 618 983 usagers impliqués dans un accident corporel,
 Testé sur 2025 après un apprentissage sur 2021-2024, le modèle obtient une AUC de 0,84. Ces résultats décrivent des associations, pas des causes : le détail, les vérifications et les limites sont dans le notebook.
 
 ![Odds ratios](analyse/figures/odds_ratios.png)
+
+## Tableau de bord
+
+Six pages, pensées pour la direction des routes d'un conseil départemental (cadrage dans [`docs/cadrage_tableau_de_bord.md`](docs/cadrage_tableau_de_bord.md)) :
+
+1. **Vue d'ensemble** : tués de l'année et de la période, tués par million d'habitants (population Insee), évolution comparée à la France.
+2. **Comparaison** : carte des départements colorée selon l'indice tués observés / tués attendus, classement avec infobulles (tués, tués attendus, taux).
+3. **Où agir** : les 15 routes et les 10 communes qui comptent le plus de tués, et la part des tués par type de route.
+4. **Qui protéger** : part des tués par mode de déplacement, âge et lieu, comparée à la France.
+5. **Fiche département** : une page de synthèse à exporter en PDF (constats rédigés, routes et communes principales, évolution année par année).
+6. **Méthode et limites** : définitions, précautions et contrôles de qualité.
+
+Choix notables :
+
+- **Titres calculés** : chaque titre est un constat qui change avec le département choisi (« Nord : l'A23 est la route la plus meurtrière »).
+- **Petits effectifs** : un avertissement s'affiche quand la sélection compte moins de 20 tués, car les pourcentages deviennent fragiles.
+- **Carte sans service externe** : les contours des départements (version simplifiée du dépôt ouvert france-geojson) sont stockés dans le modèle, et une mesure DAX dessine la carte en SVG. Elle fonctionne sans compte Azure ni Bing.
+- **Indicateur officiel** : les tués par million d'habitants, l'indicateur utilisé par l'ONISR pour comparer les territoires.
+
+![Page Comparaison, département du Nord](docs/captures/comparaison.png)
 
 ## Qualité des données
 
@@ -65,12 +85,11 @@ La clé du compte de service n'est jamais publiée (voir `.gitignore`).
 
 ```
 cd transformation
-$env:DBT_PROJET_GCP = "<identifiant du projet Google Cloud>"
 dbt debug
 dbt build
 ```
 
-`dbt build` charge la table des libellés, crée les vues et les tables dans BigQuery et lance tous les tests. Un test vérifie aussi que les jointures ne perdent ni ne dupliquent aucune ligne et que le nombre de tués reste identique d'une couche à l'autre. La connexion utilise la même clé que l'ingestion (`../cle-bigquery.json` par défaut, modifiable avec la variable `DBT_CLE_BIGQUERY`). Le fichier `profiles.yml` ne contient aucun secret.
+Le projet Google Cloud par défaut est `accidents-routiers` ; pour en utiliser un autre, définir la variable `DBT_PROJET_GCP`. `dbt build` charge les tables de référence (libellés, départements, communes), crée les vues et les tables dans BigQuery et lance tous les tests. Un test vérifie aussi que les jointures ne perdent ni ne dupliquent aucune ligne et que le nombre de tués reste identique d'une couche à l'autre. La connexion utilise la même clé que l'ingestion (`../cle-bigquery.json` par défaut, modifiable avec la variable `DBT_CLE_BIGQUERY`). Le fichier `profiles.yml` ne contient aucun secret.
 
 ## Lancer l'analyse
 
@@ -83,6 +102,6 @@ python ingestion/referentiel_departements.py
 python analyse/exporter_indices.py --projet accidents-routiers --cle cle-bigquery.json
 ```
 
-Le premier script télécharge la liste officielle des départements (code officiel géographique de l'Insee) dans `transformation/seeds/departements.csv`, chargée par dbt. Le second calcule, pour chaque département, les tués attendus d'après le modèle et l'indice observé / attendu, et les écrit dans la table BigQuery `analyse.indice_departements`, lue par Power BI. Le cadrage du tableau de bord est dans [`docs/cadrage_tableau_de_bord.md`](docs/cadrage_tableau_de_bord.md).
+Le premier script télécharge le code officiel géographique et la population de l'Insee, et écrit `transformation/seeds/departements.csv` (codes, noms, population) et `transformation/seeds/communes.csv`, chargés par dbt. Le second calcule, pour chaque département, les tués attendus d'après le modèle et l'indice observé / attendu, et les écrit dans la table BigQuery `analyse.indice_departements`, lue par Power BI. Ouvrir ensuite `powerbi/mortalite_routiere.pbip` dans Power BI Desktop et cliquer sur « Actualiser ». Le cadrage du tableau de bord est dans [`docs/cadrage_tableau_de_bord.md`](docs/cadrage_tableau_de_bord.md).
 
 *Auteure : Essoréké KIHEOU*

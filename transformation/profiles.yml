@@ -7,7 +7,7 @@ accidents_routiers:
       type: bigquery
       method: service-account
       keyfile: "{{ env_var('DBT_CLE_BIGQUERY', '../cle-bigquery.json') }}"
-      project: "{{ env_var('DBT_PROJET_GCP') }}"
+      project: "{{ env_var('DBT_PROJET_GCP', 'accidents-routiers') }}"
       dataset: dev
       location: EU
       threads: 4

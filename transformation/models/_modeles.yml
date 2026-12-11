@@ -199,6 +199,15 @@ models:
   - name: mart_accidents
     description: "Une ligne par accident : conditions, lieu et bilan humain."
     columns:
+      - name: nom_commune
+        description: "Nom de la commune (référentiel Insee 2025). Peut manquer si le code a changé depuis l'accident."
+        data_tests:
+          - taux_manquants_max:
+              arguments: {seuil: 0.02}
+              config: {severity: warn}
+      - name: route
+        description: "Numéro de route normalisé (A23, N41, D643), pour les autoroutes, nationales et départementales."
+
       - name: num_acc
         data_tests: [unique, not_null]
       - name: est_mortel
@@ -224,3 +233,15 @@ seeds:
       - name: zone
         data_tests:
           - accepted_values: {arguments: {values: ['Métropole', 'Outre-mer']}}
+      - name: population
+        description: "Population municipale, recensement 2022 (populations de référence de l'Insee). Vide pour Mayotte et les collectivités d'outre-mer."
+        data_tests:
+          - dans_plage: {arguments: {min: 50000, max: 3000000}}
+
+  - name: communes
+    description: "Communes et arrondissements municipaux (code officiel géographique de l'Insee, millésime 2025). Produit par ingestion/referentiel_departements.py."
+    columns:
+      - name: code_commune
+        data_tests: [unique, not_null]
+      - name: nom_commune
+        data_tests: [not_null]

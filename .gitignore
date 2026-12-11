@@ -1,6 +1,8 @@
 # Clés d'accès : ne JAMAIS les publier
 *.json
 cle-*.json
+# ... sauf le thème Power BI, sans aucun secret
+!powerbi/*.json
 
 # Données brutes (publiques, mais volumineuses : on les télécharge depuis data.gouv.fr)
 *.csv
@@ -13,6 +15,11 @@ data/
 transformation/target/
 transformation/logs/
 transformation/dbt_packages/
+
+# Power BI : on versionne le projet .pbip (fichiers texte), pas les copies binaires ni les caches
+powerbi/*.pbix
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
 
 # Python
 __pycache__/

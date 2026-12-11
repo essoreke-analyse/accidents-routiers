@@ -42,3 +42,8 @@ seeds:
         code_departement: string
         nom_departement: string
         zone: string
+        population: int64
+    communes:
+      +column_types:
+        code_commune: string
+        nom_commune: string

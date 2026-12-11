@@ -1,0 +1,47 @@
+// Mesures du tableau de bord « Mortalité routière »
+DEFINE
+    // ---- Accidents (table mart_accidents)
+    MEASURE _Mesures[Tués] = SUM ( mart_accidents[nb_tues] )
+    MEASURE _Mesures[Accidents] = COUNTROWS ( mart_accidents )
+    MEASURE _Mesures[Accidents mortels] = CALCULATE ( [Accidents], mart_accidents[est_mortel] = TRUE () )
+    MEASURE _Mesures[Part accidents mortels] = DIVIDE ( [Accidents mortels], [Accidents] )
+    // ---- Comparaison France : on ignore le département choisi
+    MEASURE _Mesures[Tués France] = CALCULATE ( [Tués], REMOVEFILTERS ( departements ) )
+    MEASURE _Mesures[Accidents France] = CALCULATE ( [Accidents], REMOVEFILTERS ( departements ) )
+    MEASURE _Mesures[Part accidents mortels France] = CALCULATE ( [Part accidents mortels], REMOVEFILTERS ( departements ) )
+    // ---- Évolution depuis 2021
+    MEASURE _Mesures[Tués 2021] = CALCULATE ( [Tués], REMOVEFILTERS ( mart_accidents[annee] ), mart_accidents[annee] = 2021 )
+    MEASURE _Mesures[Tués France 2021] = CALCULATE ( [Tués 2021], REMOVEFILTERS ( departements ) )
+    MEASURE _Mesures[Évolution tués depuis 2021] = DIVIDE ( [Tués] - [Tués 2021], [Tués 2021] )
+    MEASURE _Mesures[Évolution tués France depuis 2021] = DIVIDE ( [Tués France] - [Tués France 2021], [Tués France 2021] )
+    MEASURE _Mesures[Tués base 100] = DIVIDE ( [Tués], [Tués 2021] ) * 100
+    MEASURE _Mesures[Tués France base 100] = DIVIDE ( [Tués France], [Tués France 2021] ) * 100
+    // ---- Indice observé / attendu (2021-2025)
+    MEASURE _Mesures[Indice] = SELECTEDVALUE ( indice_departements[indice] )
+    MEASURE _Mesures[Tués attendus] = SELECTEDVALUE ( indice_departements[tues_attendus] )
+    MEASURE _Mesures[Tués observés 2021-2025] = SELECTEDVALUE ( indice_departements[tues] )
+    MEASURE _Mesures[Signal] = SELECTEDVALUE ( indice_departements[signal] )
+    // ---- Usagers (table mart_usagers)
+    MEASURE _Mesures[Usagers tués] = CALCULATE ( COUNTROWS ( mart_usagers ), mart_usagers[est_tue] = TRUE () )
+    MEASURE _Mesures[Part des tués] = DIVIDE ( [Usagers tués], CALCULATE ( [Usagers tués], ALLSELECTED ( mart_usagers ) ) )
+    MEASURE _Mesures[Part des tués France] = CALCULATE ( [Part des tués], REMOVEFILTERS ( departements ) )
+    MEASURE _Mesures[Part tués en agglomération] = DIVIDE ( CALCULATE ( [Usagers tués], mart_usagers[agglomeration] = "En agglomération" ), [Usagers tués] )
+    MEASURE _Mesures[Part tués en agglomération France] = CALCULATE ( [Part tués en agglomération], REMOVEFILTERS ( departements ) )
+    MEASURE _Mesures[Part piétons parmi les tués] = DIVIDE ( CALCULATE ( [Usagers tués], mart_usagers[mode_deplacement] = "Piéton" ), [Usagers tués] )
+    MEASURE _Mesures[Part piétons parmi les tués France] = CALCULATE ( [Part piétons parmi les tués], REMOVEFILTERS ( departements ) )
+    // ---- Textes
+    MEASURE _Mesures[Département] = SELECTEDVALUE ( departements[nom_departement], "France" )
+    MEASURE _Mesures[Période] =
+        VAR a = SELECTEDVALUE ( mart_accidents[annee] )
+        RETURN IF ( ISBLANK ( a ), "2021-2025", FORMAT ( a, "0" ) )
+    MEASURE _Mesures[Titre vue d'ensemble] =
+        [Département] & " : " & FORMAT ( [Tués], "#,0" ) & " vies perdues sur la route en " & [Période]
+EVALUATE
+ROW (
+    "Tués", [Tués],
+    "Accidents", [Accidents],
+    "Part accidents mortels", [Part accidents mortels],
+    "Usagers tués", [Usagers tués],
+    "Part piétons", [Part piétons parmi les tués],
+    "Titre", [Titre vue d'ensemble]
+)

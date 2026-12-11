@@ -1,0 +1,34 @@
+DEFINE
+    MEASURE _Mesures[Année affichée] = MAX ( mart_accidents[annee] )
+    MEASURE _Mesures[Tués dernière année] =
+        VAR a = [Année affichée]
+        RETURN CALCULATE ( [Tués], REMOVEFILTERS ( mart_accidents[annee] ), mart_accidents[annee] = a )
+    MEASURE _Mesures[Tués dernière année France] = CALCULATE ( [Tués dernière année], REMOVEFILTERS ( departements ) )
+    MEASURE _Mesures[Évolution dernière année] = DIVIDE ( [Tués dernière année] - [Tués 2021], [Tués 2021] )
+    MEASURE _Mesures[Évolution dernière année France] = DIVIDE ( [Tués dernière année France] - [Tués France 2021], [Tués France 2021] )
+    MEASURE _Mesures[Titre page] = [Département] & " : " & FORMAT ( [Tués dernière année], "#,0" ) & " vies perdues sur la route en " & FORMAT ( [Année affichée], "0" )
+    MEASURE _Mesures[Sous-titre page] =
+        FORMAT ( [Évolution dernière année], "+0 %;-0 %" ) & " par rapport à 2021, contre " & FORMAT ( [Évolution dernière année France], "+0 %;-0 %" ) & " pour la France. Part d'accidents mortels : " & FORMAT ( [Part accidents mortels], "0.0 %" ) & " (France : " & FORMAT ( [Part accidents mortels France], "0.0 %" ) & ")."
+    MEASURE _Mesures[Indice (liste)] = MAX ( liste_departements[Indice] )
+    MEASURE _Mesures[Couleur indice] =
+        VAR choisi = SELECTEDVALUE ( departements[code_departement] )
+        RETURN SWITCH ( TRUE (), MAX ( liste_departements[Code] ) = choisi, "#2F5BEA", MAX ( liste_departements[Signal] ) = "Pas d'écart net", "#D5DAE2", "#8F9BAB" )
+    MEASURE _Mesures[Rang indice] =
+        VAR choisi = SELECTEDVALUE ( departements[code_departement] )
+        VAR v = CALCULATE ( MAX ( liste_departements[Indice] ), liste_departements[Code] = choisi )
+        RETURN IF ( ISBLANK ( v ), BLANK (), COUNTROWS ( FILTER ( ALL ( liste_departements ), liste_departements[Zone] = "Métropole" && liste_departements[Indice] > v ) ) + 1 )
+    MEASURE _Mesures[Titre comparaison] =
+        IF ( ISBLANK ( [Indice] ), "Tués observés et tués attendus, par département",
+            [Département] & " : " & FORMAT ( [Indice], "0.00" ) & " fois le nombre de tués attendu au vu de ses accidents" )
+    MEASURE _Mesures[Sous-titre comparaison] =
+        IF ( ISBLANK ( [Indice] ), "Choisissez un département pour le situer. 2021-2025, départements de métropole.",
+            FORMAT ( [Tués observés 2021-2025], "#,0" ) & " tués en cinq ans pour " & FORMAT ( [Tués attendus], "#,0" ) & " attendus. Signal : " & [Signal] & "."
+            & IF ( ISBLANK ( [Rang indice] ), "", " Rang : " & [Rang indice] & "e indice le plus élevé sur 96 départements de métropole." ) )
+    MEASURE _Mesures[Titre où agir] =
+        [Département] & " : " & FORMAT ( [Part tués en agglomération], "0 %" ) & " des tués meurent en agglomération, contre " & FORMAT ( [Part tués en agglomération France], "0 %" ) & " en France"
+    MEASURE _Mesures[Sous-titre où agir] = "Part des tués selon le lieu et les conditions de l'accident (" & [Période] & "). Chaque point de la carte est un accident mortel."
+    MEASURE _Mesures[Titre qui protéger] =
+        [Département] & " : les piétons représentent " & FORMAT ( [Part piétons parmi les tués], "0 %" ) & " des tués, contre " & FORMAT ( [Part piétons parmi les tués France], "0 %" ) & " en France"
+    MEASURE _Mesures[Sous-titre qui protéger] = "Part des tués selon le mode de déplacement et l'âge (" & [Période] & "). Cliquez sur un mode de déplacement pour filtrer les autres graphiques."
+EVALUATE
+ROW ( "Titre", [Titre page], "Sous-titre", [Sous-titre page], "Comparaison", [Titre comparaison], "Où", [Titre où agir], "Qui", [Titre qui protéger] )

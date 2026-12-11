@@ -1,6 +1,6 @@
 # Note de cadrage : tableau de bord « Mortalité routière » pour un conseil départemental
 
-*Version 1, décembre 2026. À valider avant toute construction dans Power BI.*
+*Version 3, décembre 2026. Version 2 : design retenu et interactions (parties 9 et 10). Version 3 : évolutions après la première version du tableau de bord (partie 11).*
 
 ## 1. Pour qui ?
 
@@ -72,3 +72,51 @@ Connexion : Power BI Desktop, connecteur Google BigQuery, en mode import (les do
 - **Outre-mer :** garder les départements et territoires d'outre-mer dans les comparaisons, ou les afficher à part, leur contexte routier étant très différent ?
 - **Période de l'indice :** 5 ans cumulés (plus stable) ou année par année (plus réactif) ?
 - **Département de démonstration :** pour les captures du portfolio, quel département mettre en avant ?
+
+## 9. Design retenu
+
+Maquettes : canevas « Tableau de bord mortalité routière : pistes de design », page « Synthèse : 5 pages ».
+
+- Fond blanc, barre de navigation latérale bleu profond (#12263A) avec la page active en bleu vif (#2F5BEA), une seule police (Segoe UI).
+- Titres rédigés comme des constats, calculés selon le département choisi (« Dans le Nord, un tué sur quatre est un piéton »).
+- Une seule couleur d'accent, le bleu vif, pour le département choisi ; la France en gris pour comparaison.
+- Sources et définitions regroupées en bas de la barre latérale et sur la page Méthode, pour ne pas encombrer les autres pages.
+
+## 10. Interactions
+
+Les maquettes montrent un état figé (le Nord) ; le tableau de bord est interactif.
+
+**Sur toutes les pages**
+- Filtre « Département » en liste déroulante avec recherche, appliqué à toutes les pages ; filtre « Année » là où il a du sens.
+- Navigation par boutons dans la barre latérale, avec la page active bien visible.
+- Infobulles au survol de chaque graphique, avec les nombres et pas seulement les pourcentages.
+- Bouton « Réinitialiser les filtres ».
+
+**1. Vue d'ensemble** : chiffres clés, courbe et constats recalculés pour le département et l'année choisis ; un clic sur un constat mène à la page qui le détaille.
+
+**2. Comparaison** : carte de France des départements colorée selon l'indice observé / attendu ; recherche d'un département, mis en évidence sur la carte et dans le classement ; choix Métropole ou Outre-mer ; infobulle avec tués, tués attendus et intervalle de confiance.
+
+**3. Où agir** : la carte des accidents mortels au centre de la page ; filtres par année, type de route, localisation (agglomération ou non) et luminosité ; un clic sur une barre (par exemple « En agglomération ») filtre la carte ; infobulle par accident (date, route, nombre de tués, conditions).
+
+**4. Qui protéger** : un clic sur un mode de déplacement (piéton, vélo, deux-roues...) met à jour le détail à droite (âge, lieu, nuit), comparé à la France.
+
+**5. Méthode et limites** : page fixe, avec le lien vers le dépôt GitHub.
+
+## 11. Évolutions après la première version
+
+La première version a été relue comme le ferait l'utilisateur. Plusieurs choix ont changé.
+
+| Changement | Pourquoi |
+|---|---|
+| La carte GPS des accidents mortels est remplacée par le classement des 15 routes et des 10 communes qui comptent le plus de tués | Un nuage de points ne dit pas où agir. Un chef de service raisonne par route et par commune : « l'A23 compte 11 tués en cinq ans » se traduit directement en programme de travaux. |
+| Ajout des tués par million d'habitants (population municipale Insee) | C'est l'indicateur officiel de l'ONISR pour comparer les territoires ; il complète l'indice observé / attendu, qui reste propre à ce projet. |
+| Avertissement automatique sous 20 tués | Dans un petit département ou sur une seule année, un pourcentage peut reposer sur trois ou quatre décès. |
+| Carte de France dessinée par une mesure DAX en SVG | Les cartes Azure Maps demandent une connexion à un compte ; la carte doit fonctionner partout. Limite : elle n'est pas cliquable, le choix du département se fait avec le filtre. |
+| Nouvelle page « Fiche département » | Le tableau de bord est consulté quelques fois par an, souvent pour préparer une réunion : une page de synthèse à exporter en PDF répond à cet usage. |
+| Bouton « Réinitialiser les filtres » et date des données dans la barre latérale | Savoir de quand datent les chiffres et revenir à la vue France en un clic. |
+
+**Décisions sur les points ouverts de la partie 8**
+
+- **Outre-mer :** l'indice et la carte portent sur les 96 départements de métropole ; les classements des routes et des communes gardent toute la France, avec le nom du département.
+- **Période de l'indice :** 5 ans cumulés, pour limiter l'effet des petits nombres.
+- **Département de démonstration :** le Nord, qui a beaucoup d'accidents et un indice nettement au-dessus de 1.

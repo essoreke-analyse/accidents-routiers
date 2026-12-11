@@ -24,11 +24,20 @@ select
     a.heure_accident,
     a.departement,
     a.commune,
+    c.nom_commune,
     a.latitude,
     a.longitude,
     {{ libelle('agglomeration', 'a.code_agglomeration') }}   as agglomeration,
     {{ libelle('categorie_route', 'l.code_categorie_route') }} as categorie_route,
     l.vitesse_max,
+    l.voie,
+    -- Numéro de route normalisé (« AUTOROUTE A23 » -> A23, « RD 643 » ou « 643 » sur une départementale -> D643).
+    -- Seulement pour les autoroutes, nationales et départementales dont la voie contient un numéro.
+    case
+        when l.code_categorie_route in (1, 2, 3) and regexp_contains(upper(l.voie), r'[0-9]')
+            then concat(case l.code_categorie_route when 1 then 'A' when 2 then 'N' else 'D' end,
+                        regexp_extract(upper(l.voie), r'([0-9]+)'))
+    end                                                      as route,
     {{ libelle('luminosite', 'a.code_luminosite') }}         as luminosite,
     {{ libelle('meteo', 'a.code_meteo') }}                   as meteo,
     {{ libelle('collision', 'a.code_collision') }}           as type_collision,
@@ -46,3 +55,4 @@ select
 from {{ ref('stg_caracteristiques') }} as a
 left join {{ ref('int_lieux_par_accident') }} as l on l.num_acc = a.num_acc
 left join usagers as u on u.num_acc = a.num_acc
+left join {{ ref('communes') }} as c on c.code_commune = a.commune
