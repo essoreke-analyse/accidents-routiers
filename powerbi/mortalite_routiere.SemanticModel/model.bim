@@ -722,6 +722,33 @@
                     }
                   }
                 ]
+              },
+              "table_mesures.verdict_agglo": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Verdict agglo"
+                  }
+                },
+                "State": "Generated"
+              },
+              "table_mesures.verdict_mortels": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Verdict mortels"
+                  }
+                },
+                "State": "Generated"
+              },
+              "table_mesures.verdict_piétons": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "_Mesures",
+                    "ConceptualProperty": "Verdict piétons"
+                  }
+                },
+                "State": "Generated"
               }
             },
             "Language": "en-US",
@@ -3319,10 +3346,16 @@
           {
             "name": "Couleur indice",
             "expression": [
-              "",
-              "        VAR choisi = SELECTEDVALUE ( departements[code_departement] )",
-              "        RETURN SWITCH ( TRUE (), MAX ( liste_departements[Code] ) = choisi, \"#2F5BEA\", MAX ( liste_departements[Signal] ) = \"Pas d'écart net\", \"#D5DAE2\", \"#8F9BAB\" )",
-              "    "
+              "VAR choisi = SELECTEDVALUE ( departements[code_departement] )",
+              "VAR i = MAX ( liste_departements[Indice] )",
+              "VAR sg = MAX ( liste_departements[Signal] )",
+              "RETURN SWITCH ( TRUE (),",
+              "    MAX ( liste_departements[Code] ) = choisi, \"#12263A\",",
+              "    sg = \"Plus de tués qu'attendu\" && i >= 1.3, \"#C2410C\",",
+              "    sg = \"Plus de tués qu'attendu\", \"#F2A65A\",",
+              "    sg = \"Moins de tués qu'attendu\" && i <= 0.75, \"#3E6FB0\",",
+              "    sg = \"Moins de tués qu'attendu\", \"#9DB9DE\",",
+              "    \"#D5DAE2\" )"
             ],
             "lineageTag": "6416797b-752e-4e17-ba66-9b0b45be6fac"
           },
@@ -3395,25 +3428,25 @@
             "name": "Population",
             "expression": "CALCULATE ( SUM ( departements[population] ), KEEPFILTERS ( departements[population] > 0 ) )",
             "formatString": "#,0",
-            "lineageTag": "a0bc1173-4d56-4079-98bc-3947f33bb0e0"
+            "lineageTag": "237c82f2-1616-4564-91c6-669f5730fe67"
           },
           {
             "name": "Nombre d'années",
             "expression": "DISTINCTCOUNT ( mart_accidents[annee] )",
             "formatString": "0",
-            "lineageTag": "e2d6fe37-cb89-4d93-942a-1a5a2442ccfa"
+            "lineageTag": "7ab17fb4-4e83-4cda-966c-a701e52c6b67"
           },
           {
             "name": "Tués par million d'habitants",
             "expression": "DIVIDE ( CALCULATE ( [Tués], KEEPFILTERS ( departements[population] > 0 ) ), [Population] * [Nombre d'années] ) * 1000000",
             "formatString": "0",
-            "lineageTag": "ee397e5c-b1cf-4f87-b626-9447988b43d3"
+            "lineageTag": "00ccfa5d-2b72-454a-8855-a3b55286ad9c"
           },
           {
             "name": "Tués par million France",
             "expression": "CALCULATE ( [Tués par million d'habitants], REMOVEFILTERS ( departements ) )",
             "formatString": "0",
-            "lineageTag": "ce929d1c-368b-4cd8-a090-a26cc56ecd4b"
+            "lineageTag": "c0944fc1-9c29-4f0c-95bd-61872abd5ad8"
           },
           {
             "name": "Rang taux",
@@ -3424,12 +3457,12 @@
               "RETURN IF ( ISBLANK ( v ), BLANK (), COUNTROWS ( FILTER ( t, [@taux] > v ) ) + 1 )"
             ],
             "formatString": "0",
-            "lineageTag": "f7c5616d-cf75-4a0c-912d-dd541edb0371"
+            "lineageTag": "e572e196-1e8b-4292-aca6-f308167246b8"
           },
           {
             "name": "Avertissement",
             "expression": "IF ( [Usagers tués] < 20, \"Attention : moins de 20 tués dans cette sélection. Les pourcentages sont fragiles.\", \" \" )",
-            "lineageTag": "6c5b8045-8177-4be3-9332-6e130b908c77"
+            "lineageTag": "a0f53784-6e7c-4f1d-9d50-a23f1561cd8c"
           },
           {
             "name": "Carte indice",
@@ -3459,19 +3492,19 @@
               "    \"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 424'>\"",
               "        & \"<g stroke='white' stroke-width='0.7' stroke-linejoin='round'>\" & corps & \"</g>\" & contour & \"</svg>\""
             ],
-            "lineageTag": "2f9b289a-2349-4d2b-9018-5f437a2a6f96"
+            "lineageTag": "fdd64d35-52c2-4e0b-be8d-0caa1ff27338"
           },
           {
             "name": "Tués (liste)",
             "expression": "MAX ( liste_departements[Tués] )",
             "formatString": "#,0",
-            "lineageTag": "ad4ec930-7963-425e-a6ea-56b648f1cb6a"
+            "lineageTag": "e5255c03-430c-4130-85fb-96de23c06953"
           },
           {
             "name": "Tués attendus (liste)",
             "expression": "MAX ( liste_departements[Tués attendus] )",
             "formatString": "#,0",
-            "lineageTag": "9e455734-3d62-44c1-8ee1-9586c8a2c8f2"
+            "lineageTag": "07c4f16d-bf4e-49af-b1dc-f4fdd3ad7898"
           },
           {
             "name": "Taux (liste)",
@@ -3480,12 +3513,12 @@
               "    TREATAS ( VALUES ( liste_departements[Code] ), departements[code_departement] ) )"
             ],
             "formatString": "0",
-            "lineageTag": "87ffa3a7-bb8d-4e68-8560-7b91e9bd8b0c"
+            "lineageTag": "d029aafc-d10c-4fdd-9763-0f7230e43b2a"
           },
           {
             "name": "Lecture (liste)",
             "expression": "MAX ( liste_departements[Signal] )",
-            "lineageTag": "fe2c11b9-d563-4716-93c2-51a4937bbcac"
+            "lineageTag": "213c9e4c-6b5a-4d6c-8339-f8680b6b8f9f"
           },
           {
             "name": "Rang route",
@@ -3505,7 +3538,7 @@
               "        9999, COUNTROWS ( FILTER ( t, [@t] > v ) ) + 1 )"
             ],
             "formatString": "0",
-            "lineageTag": "e2805ffc-349c-4d67-8062-d0c66587553c"
+            "lineageTag": "39bcb844-7ef2-4405-8880-3a536ab5d618"
           },
           {
             "name": "Rang commune",
@@ -3525,19 +3558,19 @@
               "        9999, COUNTROWS ( FILTER ( t, [@t] > v ) ) + 1 )"
             ],
             "formatString": "0",
-            "lineageTag": "d636b35b-fa7e-4b08-bab7-ac3c54dab731"
+            "lineageTag": "2ed0b84e-6fe4-4ff8-a211-d6868fc4430e"
           },
           {
             "name": "Rang route 5 ans",
             "expression": "CALCULATE ( [Rang route], REMOVEFILTERS ( mart_accidents[annee] ) )",
             "formatString": "0",
-            "lineageTag": "b9a21097-e60b-4955-8f85-8f54468e68c8"
+            "lineageTag": "9f131ce8-581a-4fd1-b592-227f04d1e3d4"
           },
           {
             "name": "Fiche active",
             "expression": "IF ( ISFILTERED ( departements[nom_departement] ), 1, 0 )",
             "formatString": "0",
-            "lineageTag": "79c83e01-edac-43cb-9fc1-389edfd854d9"
+            "lineageTag": "b736e3aa-0fac-49cf-a0f0-7f9e1c62019f"
           },
           {
             "name": "Route principale",
@@ -3547,7 +3580,7 @@
               "VAR top1 = TOPN ( 1, t, [@t], DESC, mart_accidents[route], ASC, departements[nom_departement], ASC )",
               "RETURN MAXX ( top1, mart_accidents[route] )"
             ],
-            "lineageTag": "a65c1036-3cce-4153-8914-1cb898bfc127"
+            "lineageTag": "85978e2c-343d-40be-a0db-87e21654f1c5"
           },
           {
             "name": "Tués route principale",
@@ -3558,7 +3591,7 @@
               "RETURN MAXX ( top1, [@t] )"
             ],
             "formatString": "#,0",
-            "lineageTag": "68d50ba1-02d2-4595-b48d-d4ca0adff83b"
+            "lineageTag": "add1ef10-ae00-47d3-8a16-d21f08a9c501"
           },
           {
             "name": "Département route principale",
@@ -3568,12 +3601,12 @@
               "VAR top1 = TOPN ( 1, t, [@t], DESC, mart_accidents[route], ASC, departements[nom_departement], ASC )",
               "RETURN MAXX ( top1, departements[nom_departement] )"
             ],
-            "lineageTag": "fc6f900d-5948-44dd-bb71-827af6edc838"
+            "lineageTag": "fe4ce4a6-a365-47e5-b1a6-328915f73ea7"
           },
           {
             "name": "Date des données",
             "expression": "\"Données au \" & FORMAT ( CALCULATE ( MAX ( mart_accidents[date_accident] ), REMOVEFILTERS () ), \"dd/mm/yyyy\" )",
-            "lineageTag": "8fe980f4-8991-4dc2-a09a-991be10fb3a1"
+            "lineageTag": "948be52c-2049-4d1f-928b-d032148ecc3c"
           },
           {
             "name": "Titre fiche",
@@ -3582,12 +3615,12 @@
               "    \"Fiche \" & [Département] & \" : la mortalité routière en cinq ans\",",
               "    \"Fiche département : choisissez un département en haut à droite\" )"
             ],
-            "lineageTag": "841ba95b-ca20-4f35-b85c-9cf63cba50a1"
+            "lineageTag": "f807df4a-242b-49cf-baf4-cc501a5e5314"
           },
           {
             "name": "Sous-titre fiche",
             "expression": "\"Une page de synthèse à emporter en réunion. Période 2021-2025, source ONISR. Pour l'imprimer : Fichier, puis Exporter en PDF.\"",
-            "lineageTag": "47d34ad6-a369-4c71-ae16-517a7b1b1fb7"
+            "lineageTag": "f58fb1e5-da88-4783-8e7c-490d914d8204"
           },
           {
             "name": "Texte constat",
@@ -3612,13 +3645,76 @@
               "                \"Route la plus meurtrière : \" & r & \", avec \" & FORMAT ( [Tués route principale], \"0\" ) & \" tués en cinq ans.\" )",
               "        ) )"
             ],
-            "lineageTag": "df80ca0d-809c-498a-b7ba-4b1f2b2dbb57"
+            "lineageTag": "24d4354b-82a7-4120-9064-be9b5fb42992"
           },
           {
             "name": "Tués (fiche)",
             "expression": "IF ( ISFILTERED ( departements[nom_departement] ), [Tués] )",
             "formatString": "#,0",
-            "lineageTag": "81b3143b-cc3f-4fb8-beb0-2ce7db5c58f3"
+            "lineageTag": "5dade3a4-c62c-4709-8f86-760502823f98"
+          },
+          {
+            "name": "Couleur agglo",
+            "expression": [
+              "VAR l = [Part tués en agglomération] VAR f = [Part tués en agglomération France]",
+              "RETURN SWITCH ( TRUE (), ISBLANK ( l ) || NOT ISFILTERED ( departements[nom_departement] ), \"#12263A\",",
+              "    l > f * 1.05, \"#C2410C\", l < f * 0.95, \"#15803D\", \"#12263A\" )"
+            ],
+            "lineageTag": "34e71f59-db41-475c-90c7-ed16c0ff19e5"
+          },
+          {
+            "name": "Verdict agglo",
+            "expression": [
+              "VAR l = [Part tués en agglomération] VAR f = [Part tués en agglomération France]",
+              "RETURN SWITCH ( TRUE (), NOT ISFILTERED ( departements[nom_departement] ), \"Référence : France entière\",",
+              "    ISBLANK ( l ), \"Aucun tué dans cette sélection\",",
+              "    l > f * 1.05, \"Plus élevé qu'en France (+\" & FORMAT ( ( l - f ) * 100, \"0\" ) & \" points)\",",
+              "    l < f * 0.95, \"Plus bas qu'en France (-\" & FORMAT ( ( f - l ) * 100, \"0\" ) & \" points)\",",
+              "    \"Proche de la moyenne nationale\" )"
+            ],
+            "lineageTag": "cb395125-cc7c-4f60-b322-1f320c63a741"
+          },
+          {
+            "name": "Couleur piétons",
+            "expression": [
+              "VAR l = [Part piétons parmi les tués] VAR f = [Part piétons parmi les tués France]",
+              "RETURN SWITCH ( TRUE (), ISBLANK ( l ) || NOT ISFILTERED ( departements[nom_departement] ), \"#12263A\",",
+              "    l > f * 1.05, \"#C2410C\", l < f * 0.95, \"#15803D\", \"#12263A\" )"
+            ],
+            "lineageTag": "d889054f-db15-49f8-8d3d-876e33e6aeba"
+          },
+          {
+            "name": "Verdict piétons",
+            "expression": [
+              "VAR l = [Part piétons parmi les tués] VAR f = [Part piétons parmi les tués France]",
+              "RETURN SWITCH ( TRUE (), NOT ISFILTERED ( departements[nom_departement] ), \"Référence : France entière\",",
+              "    ISBLANK ( l ), \"Aucun tué dans cette sélection\",",
+              "    l > f * 1.05, \"Plus élevé qu'en France (+\" & FORMAT ( ( l - f ) * 100, \"0\" ) & \" points)\",",
+              "    l < f * 0.95, \"Plus bas qu'en France (-\" & FORMAT ( ( f - l ) * 100, \"0\" ) & \" points)\",",
+              "    \"Proche de la moyenne nationale\" )"
+            ],
+            "lineageTag": "c0114028-65e2-454d-acf3-7a5cd9fdd7e6"
+          },
+          {
+            "name": "Couleur mortels",
+            "expression": [
+              "VAR l = [Part accidents mortels] VAR f = [Part accidents mortels France]",
+              "RETURN SWITCH ( TRUE (), ISBLANK ( l ) || NOT ISFILTERED ( departements[nom_departement] ), \"#12263A\",",
+              "    l > f * 1.05, \"#C2410C\", l < f * 0.95, \"#15803D\", \"#12263A\" )"
+            ],
+            "lineageTag": "5cdf41f8-5bc6-4070-959b-b99cded8e9ef"
+          },
+          {
+            "name": "Verdict mortels",
+            "expression": [
+              "VAR l = [Part accidents mortels] VAR f = [Part accidents mortels France]",
+              "RETURN SWITCH ( TRUE (), NOT ISFILTERED ( departements[nom_departement] ), \"Référence : France entière\",",
+              "    ISBLANK ( l ), \"Aucun tué dans cette sélection\",",
+              "    l > f * 1.05, \"Plus élevé qu'en France (+\" & FORMAT ( ( l - f ) * 100, \"0\" ) & \" points)\",",
+              "    l < f * 0.95, \"Plus bas qu'en France (-\" & FORMAT ( ( f - l ) * 100, \"0\" ) & \" points)\",",
+              "    \"Proche de la moyenne nationale\" )"
+            ],
+            "lineageTag": "ad12e0da-5007-4412-8347-0a8191acec30"
           }
         ],
         "partitions": [
@@ -3830,7 +3926,7 @@
             "isDataTypeInferred": true,
             "isHidden": true,
             "isNameInferred": true,
-            "lineageTag": "de74404e-d77c-4950-bb55-60f2c45ec138",
+            "lineageTag": "f92d2974-f2f5-4780-836f-5527765cf18d",
             "sourceColumn": "[Code]",
             "summarizeBy": "none",
             "type": "calculatedTableColumn"
@@ -3841,13 +3937,13 @@
             "isDataTypeInferred": true,
             "isHidden": true,
             "isNameInferred": true,
-            "lineageTag": "8a6e351f-69ce-4374-8ef1-7c00adc757d9",
+            "lineageTag": "666dc098-a4c3-434f-b07a-d527ca89af93",
             "sourceColumn": "[Chemin]",
             "summarizeBy": "none",
             "type": "calculatedTableColumn"
           }
         ],
-        "lineageTag": "d3c0a5e1-3c51-44ae-bb0e-516319f242f1",
+        "lineageTag": "6d2c447e-9f1e-4089-adb8-cbd04a7a8baa",
         "partitions": [
           {
             "name": "carte_departements",
@@ -3967,13 +4063,13 @@
             "isDataTypeInferred": true,
             "isHidden": true,
             "isNameInferred": true,
-            "lineageTag": "789439c3-fb01-437c-91f9-1d26eb10cbeb",
+            "lineageTag": "62299a36-f46d-4819-9566-4d9fea39ce3c",
             "sourceColumn": "[N]",
             "summarizeBy": "none",
             "type": "calculatedTableColumn"
           }
         ],
-        "lineageTag": "3bd8dc7e-2832-4b23-8f91-c285b3d14e65",
+        "lineageTag": "9e414ade-9d11-4c83-9de2-727cd51c75f3",
         "partitions": [
           {
             "name": "constats",

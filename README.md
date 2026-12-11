@@ -57,6 +57,8 @@ Choix notables :
 - **Carte sans service externe** : les contours des départements (version simplifiée du dépôt ouvert france-geojson) sont stockés dans le modèle, et une mesure DAX dessine la carte en SVG. Elle fonctionne sans compte Azure ni Bing.
 - **Indicateur officiel** : les tués par million d'habitants, l'indicateur utilisé par l'ONISR pour comparer les territoires.
 
+![Vue d'ensemble, département du Nord](docs/captures/vue_ensemble.png)
+
 ![Page Comparaison, département du Nord](docs/captures/comparaison.png)
 
 ## Qualité des données
