@@ -1,0 +1,125 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 625,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 294,
+            "y": 64
+          },
+          "nodeIndex": "departements",
+          "nodeLineageTag": "c92e21bb-5231-4c1c-82b8-71a4e1fa7d98",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 10,
+            "y": -10
+          },
+          "nodeIndex": "indice_departements",
+          "nodeLineageTag": "c548cca8-3607-4692-8349-ab84c9cf20fd",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 563.99999618530273,
+            "y": 62
+          },
+          "nodeIndex": "mart_accidents",
+          "nodeLineageTag": "ab654959-d55c-4441-8f11-4acaf695d192",
+          "size": {
+            "height": 300,
+            "width": 145
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 777,
+            "y": 50
+          },
+          "nodeIndex": "mart_usagers",
+          "nodeLineageTag": "4a600a98-8356-4937-9bd4-470990f56042",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1051,
+            "y": 134
+          },
+          "nodeIndex": "_Mesures",
+          "nodeLineageTag": "fe2f2e0a-c717-407b-93e9-c1dac9f8be2a",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1325,
+            "y": 86
+          },
+          "nodeIndex": "liste_departements",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1599,
+            "y": 122
+          },
+          "nodeIndex": "carte_departements",
+          "nodeLineageTag": "d3c0a5e1-3c51-44ae-bb0e-516319f242f1",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1883,
+            "y": 86
+          },
+          "nodeIndex": "constats",
+          "nodeLineageTag": "3bd8dc7e-2832-4b23-8f91-c285b3d14e65",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

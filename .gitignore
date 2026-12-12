@@ -3,12 +3,16 @@
 cle-*.json
 # ... sauf le thème Power BI, sans aucun secret
 !powerbi/*.json
+# ... et les fichiers JSON du projet Power BI (.pbip), dans ses sous-dossiers
+!powerbi/**/*.json
 
 # Données brutes (publiques, mais volumineuses : on les télécharge depuis data.gouv.fr)
 *.csv
 # ... sauf la table des libellés, écrite à la main et nécessaire à dbt
 !transformation/seeds/*.csv
 *.pdf
+# ... sauf la démonstration PDF du tableau de bord
+!docs/captures/*.pdf
 data/
 
 # dbt (fichiers générés)
